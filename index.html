@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>京阪家族冬日小誌 2027</title>
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --accent-red: #c0392b;
+            --accent-green: #27ae60;
+            --accent-orange: #d35400;
+            --accent-blue: #2980b9;
+            --bg-color: #f4f6f8;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-sub: #7f8c8d;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Microsoft JhengHei", sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            padding-bottom: 50px;
+            line-height: 1.5;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 20px 15px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .header h1 {
+            font-size: 1.4rem;
+            margin-bottom: 4px;
+            letter-spacing: 1px;
+        }
+        .header p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+        .header .badge {
+            display: inline-block;
+            background: var(--accent-red);
+            color: white;
+            padding: 2px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            margin-top: 8px;
+            font-weight: bold;
+        }
+
+        /* Tab Bar (Sticky Top) */
+        .nav-tabs {
+            display: flex;
+            overflow-x: auto;
+            background: #ffffff;
+            border-bottom: 1px solid #e0e0e0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+            -webkit-overflow-scrolling: touch;
+        }
+        .nav-tabs::-webkit-scrollbar {
+            display: none;
+        }
+        .tab-btn {
+            flex: 0 0 auto;
+            padding: 12px 16px;
+            border: none;
+            background: none;
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--text-sub);
+            cursor: pointer;
+            border-bottom: 3px solid transparent;
+            white-space: nowrap;
+        }
+        .tab-btn.active {
+            color: var(--accent-blue);
+            border-bottom-color: var(--accent-blue);
+        }
+
+        /* Container & Cards */
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 15px;
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+            animation: fadeIn 0.25s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(4px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 1px solid #eef2f5;
+        }
+
+        .card-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title span {
+            font-size: 0.8rem;
+            color: var(--text-sub);
+            font-weight: normal;
+        }
+
+        /* Timeline Items */
+        .timeline {
+            position: relative;
+            padding-left: 20px;
+            border-left: 2px solid #e0e0e0;
+            margin-left: 5px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 15px;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -25px;
+            top: 4px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent-orange);
+            border: 2px solid white;
+        }
+        .time {
+            font-weight: bold;
+            color: var(--accent-orange);
+            font-size: 0.9rem;
+        }
+        .timeline-title {
+            font-weight: bold;
+            font-size: 0.95rem;
+            margin: 2px 0;
+        }
+        .timeline-desc {
+            font-size: 0.85rem;
+            color: #555;
+        }
+
+        /* Action Buttons */
+        .btn-map {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            background: #ebf5ff;
+            color: var(--accent-blue);
+            text-decoration: none;
+            padding: 10px;
+            border-radius: 8px;
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-top: 10px;
+            border: 1px solid #d0e3ff;
+            transition: background 0.2s;
+        }
+        .btn-map:active {
+            background: #d0e3ff;
+        }
+
+        /* Checklist */
+        .checklist-group {
+            margin-bottom: 15px;
+        }
+        .checklist-group-title {
+            font-weight: bold;
+            font-size: 0.9rem;
+            color: var(--accent-blue);
+            margin-bottom: 8px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 4px;
+        }
+        .check-item {
+            display: flex;
+            align-items: center;
+            padding: 6px 0;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+        .check-item input {
+            width: 18px;
+            height: 18px;
+            margin-right: 10px;
+            accent-color: var(--accent-blue);
+        }
+
+        /* Highlight Tag */
+        .tag-highlight {
+            background: #fff5f5;
+            border-left: 3px solid var(--accent-red);
+            padding: 6px 10px;
+            border-radius: 0 6px 6px 0;
+            font-size: 0.82rem;
+            color: #c0392b;
+            margin-top: 6px;
+        }
+
+        .highlight-box {
+            background: #fff8e7;
+            border: 1px solid #ffe8b3;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+
+        /* Transit Visual Divider (D3 to D3 Night) */
+        .transit-banner {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 10px;
+            margin: 20px 0 15px 0;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.08);
+            border: 1px dashed #f1c40f;
+        }
+        .transit-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+        .transit-title {
+            font-size: 0.95rem;
+            font-weight: bold;
+            color: #f1c40f;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .transit-badge {
+            background: #e74c3c;
+            color: white;
+            font-size: 0.72rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: bold;
+        }
+        .transit-route {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(255,255,255,0.1);
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-size: 0.88rem;
+            font-weight: bold;
+        }
+        .transit-arrow {
+            color: #f1c40f;
+            font-size: 1.1rem;
+            animation: moveRight 1.5s infinite ease-in-out;
+        }
+
+        @keyframes moveRight {
+            0% { transform: translateX(-3px); opacity: 0.7; }
+            50% { transform: translateX(3px); opacity: 1; }
+            100% { transform: translateX(-3px); opacity: 0.7; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <div class="header">
+        <h1>⛩️ 京阪家族冬日小誌</h1>
+        <p>2027.01.07 — 01.11 ｜ 京都・奈良・宇治・大阪</p>
+        <div class="badge">5 大 3 小 歡樂之旅</div>
+    </div>
+
+    <!-- Navigation Tabs -->
+    <div class="nav-tabs">
+        <button class="tab-btn active" onclick="switchTab(this, 'prep')">🧳 準備</button>
+        <button class="tab-btn" onclick="switchTab(this, 'map')">🗺️ 全覽</button>
+        <button class="tab-btn" onclick="switchTab(this, 'd1')">D1 (01/07)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'd2')">D2 (01/08)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'd3')">D3 (01/09)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'd4')">D4 (01/10)</button>
+        <button class="tab-btn" onclick="switchTab(this, 'd5')">D5 (01/11)</button>
+    </div>
+
+    <div class="container">
+
+        <!-- PREP TAB -->
+        <div id="tab-prep" class="tab-content active">
+            <!-- Flights -->
+            <div class="card">
+                <div class="card-title">✈️ 星宇航空 (STARLUX) <span>神戶機場 UKB</span></div>
+                <div style="background: #fdfbf7; padding: 10px; border-radius: 8px; border: 1px dashed #ccc; font-size: 0.85rem;">
+                    <strong>去程 (01/07 JX834)：</strong><br>
+                    07:00 桃園 T1 ➔ 10:30 神戶 T2<br><br>
+                    <strong>回程 (01/11 JX1835)：</strong><br>
+                    17:30 神戶 T2 ➔ 19:50 桃園 T1<br><br>
+                    <span style="color: var(--accent-red); font-weight: bold;">已加購藍緞帶服務 (專人協助行李延誤/遺失)</span>
+                </div>
+            </div>
+
+            <!-- Stay -->
+            <div class="card">
+                <div class="card-title">🏠 住宿資訊</div>
+                <div style="margin-bottom: 12px;">
+                    <strong>📍 京都住宿 (01/07 - 01/09)：</strong><br>
+                    <span style="font-size: 0.85rem; color: #555;">SAY｜祇園・八坂神社徒歩2分 (獨棟可住9人)</span>
+                    <a href="https://maps.google.com/?q=Gion+Kyoto" target="_blank" class="btn-map">🗺️ 開啟 Google Maps 導航 (京都)</a>
+                </div>
+                <hr style="border: none; border-top: 1px solid #eee; margin: 10px 0;">
+                <div>
+                    <strong>📍 大阪住宿 (01/09 - 01/11)：</strong><br>
+                    <span style="font-size: 0.85rem; color: #555;">79㎡｜惠美須町站 1 分鐘 (近通天閣/黑門市場)</span>
+                    <a href="https://maps.google.com/?q=Ebisucho+Station" target="_blank" class="btn-map">🗺️ 開啟 Google Maps 導航 (大阪)</a>
+                </div>
+            </div>
+
+            <!-- Packing Checklist -->
+            <div class="card">
+                <div class="card-title">🧳 行李打包 Checklist <span>(點擊可打勾)</span></div>
+                
+                <div class="checklist-group">
+                    <div class="checklist-group-title">🪪 必帶證件與隨身物</div>
+                    <label class="check-item"><input type="checkbox"> 護照 (效期6個月以上)</label>
+                    <label class="check-item"><input type="checkbox"> 身分證 / 健保卡</label>
+                    <label class="check-item"><input type="checkbox"> 手機 / 充電線 / 行動電源</label>
+                    <label class="check-item"><input type="checkbox"> 日幣現金 / 信用卡</label>
+                    <label class="check-item"><input type="checkbox"> 網卡 / eSIM</label>
+                    <label class="check-item"><input type="checkbox"> Visit Japan Web 截圖</label>
+                </div>
+
+                <div class="checklist-group">
+                    <div class="checklist-group-title">🧳 個人衣物與用品</div>
+                    <label class="check-item"><input type="checkbox"> 保暖外套 / 發熱衣</label>
+                    <label class="check-item"><input type="checkbox"> 好走的鞋 / 厚襪子</label>
+                    <label class="check-item"><input type="checkbox"> 常備藥 / 感冒藥 / 暖暖包</label>
+                    <label class="check-item"><input type="checkbox"> 折疊傘 / 盥洗保養品</label>
+                </div>
+
+                <div class="checklist-group">
+                    <div class="checklist-group-title">👶 小孩專屬 (4/5/6歲)</div>
+                    <label class="check-item"><input type="checkbox"> 備用衣物 / 厚外套</label>
+                    <label class="check-item"><input type="checkbox"> 水壺 / 小零食</label>
+                    <label class="check-item"><input type="checkbox"> 小玩具 / 畫筆畫冊</label>
+                    <label class="check-item"><input type="checkbox"> 濕紙巾 / 兒童藥品</label>
+                </div>
+            </div>
+
+            <!-- Baggage Rules -->
+            <div class="card">
+                <div class="card-title">⚠️ 星宇行李限制須知</div>
+                <ul style="font-size: 0.85rem; padding-left: 18px; color: #444;">
+                    <li><strong>隨身總重 ≤ 7 kg：</strong>包含隨身小包 + 登機箱。</li>
+                    <li><strong>託運行李：</strong>每人 23 kg × 1件。</li>
+                    <li><strong>洋蔥式穿法：</strong>1月日本室外冷但室內暖氣強，穿脫要方便。</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- MAP OVERVIEW TAB -->
+        <div id="tab-map" class="tab-content">
+            <div class="card">
+                <div class="card-title">🗺️ 全版路線地圖</div>
+                <div style="text-align: center; font-size: 0.95rem; line-height: 1.8; margin: 15px 0;">
+                    <span style="color:#7f8c8d;">TAIPEI 🇹🇼</span><br>
+                    <span style="color:#ccc;">↓ ✈️</span><br>
+                    <strong>KOBE 神戶 🇯🇵</strong><br>
+                    <span style="color:#ccc;">↓ 🚆</span><br>
+                    <span style="color:var(--accent-green); font-weight:bold;">KYOTO 京都</span><br>
+                    <span style="color:#ccc;">↙　　　↘</span><br>
+                    <span style="color:var(--accent-orange);">NARA 奈良</span>　　<span style="color:var(--accent-green);">UJI 宇治</span><br>
+                    <span style="color:#ccc;">↓</span><br>
+                    <span style="color:var(--accent-blue); font-weight:bold;">OSAKA 大阪</span><br>
+                    <span style="color:#ccc;">↓ 🚃</span><br>
+                    <strong>KOBE 神戶機場</strong><br>
+                    <span style="color:#ccc;">↓ ✈️</span><br>
+                    <span style="color:#7f8c8d;">TAIPEI 🇹🇼</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 1 TAB -->
+        <div id="tab-d1" class="tab-content">
+            <div class="card">
+                <div class="card-title">DAY 01｜抵達京都與採買 <span>01.07 (四)</span></div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">04:30</div>
+                        <div class="timeline-title">桃園機場 T1 報到</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">07:00</div>
+                        <div class="timeline-title">✈️ 星宇 JX834 起飛</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">10:30</div>
+                        <div class="timeline-title">🇯🇵 抵達神戶機場 (UKB)</div>
+                        <div class="timeline-desc">辦理入境與拿行李</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">11:30</div>
+                        <div class="timeline-title">🚆 轉乘前往京都</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">13:00</div>
+                        <div class="timeline-title">抵達京都、住宿放行李、午餐</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">16:30</div>
+                        <div class="timeline-title">🍜 享用京都晚餐</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">20:10</div>
+                        <div class="timeline-title">🛍️ 逛 UNIQLO</div>
+                        <div class="timeline-desc">採買發熱衣、保暖裝備</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">21:30</div>
+                        <div class="timeline-title">散步回住宿休息</div>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Kyoto+Station" target="_blank" class="btn-map">📍 開啟本日 Google 地圖</a>
+
+                <div class="highlight-box">
+                    <strong>⭐ 今日重點：</strong><br>
+                    第一天抵達古都！晚餐吃頓道地美食，並在 UNIQLO 補齊大人小孩的保暖配備。
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 2 TAB -->
+        <div id="tab-d2" class="tab-content">
+            <div class="card">
+                <div class="card-title">DAY 02｜京都經典寺廟巡禮 <span>01.08 (五)</span></div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">05:30</div>
+                        <div class="timeline-title">起床準備</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">06:10</div>
+                        <div class="timeline-title">搭 202 公車 ➔ 清水寺參拜</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">08:00</div>
+                        <div class="timeline-title">搭 206 公車 ➔ 下鴨神社</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">09:30</div>
+                        <div class="timeline-title">搭 205 公車 ➔ 金閣寺</div>
+                        <div class="tag-highlight">💡 必買：金閣寺御守</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">13:00</div>
+                        <div class="timeline-title">🍜 祇園吃銀座拉麵</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">14:00</div>
+                        <div class="timeline-title">搭 10 號公車回住宿午休</div>
+                        <div class="timeline-desc">幫小孩與大人充電</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">18:30</div>
+                        <div class="timeline-title">搭 10 號公車 ➔ 河原町三條</div>
+                        <div class="timeline-desc">逛藥妝、轉蛋 (順路路過錦市場)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">21:20</div>
+                        <div class="timeline-title">散步回住宿</div>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Kiyomizu-dera" target="_blank" class="btn-map">📍 開啟清水寺 Google 地圖</a>
+
+                <div class="highlight-box">
+                    <strong>⭐ 今日重點：</strong><br>
+                    早起避開寺廟人潮，下午安排回住宿午休，大人小孩都能維持體力！
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 3 TAB (MERGED DAY 3 + DAY 3 NIGHT) -->
+        <div id="tab-d3" class="tab-content">
+            <!-- Day Part -->
+            <div class="card">
+                <div class="card-title">DAY 03 白天｜奈良宇治跟團一日遊 <span>01.09 (六)</span></div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">06:40</div>
+                        <div class="timeline-title">起床 ➔ 烏丸線至京都車站</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">08:50</div>
+                        <div class="timeline-title">🚌 準時跟團上車出發</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">10:10</div>
+                        <div class="timeline-title">🦌 奈良公園看鹿 / 東大寺</div>
+                        <div class="tag-highlight">💡 必買：大佛布丁、Montbell 圍脖/頭套</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">11:50</div>
+                        <div class="timeline-title">🍵 宇治散步吃抹茶冰淇淋、拉麵</div>
+                        <div class="tag-highlight">💡 必買：焙茶、煎餅</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">14:10</div>
+                        <div class="timeline-title">⛩️ 伏見稻荷大社 (千本鳥居)</div>
+                        <div class="tag-highlight">💡 必買：御守、紀念筷子</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">16:10</div>
+                        <div class="timeline-title">上車回程 (16:20 抵達京都車站)</div>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Nara+Park" target="_blank" class="btn-map">📍 開啟奈良公園 Google 地圖</a>
+            </div>
+
+            <!-- VISUAL TRANSIT DIVIDER -->
+            <div class="transit-banner">
+                <div class="transit-header">
+                    <div class="transit-title">
+                        <span>🚆 城市大移動</span>
+                    </div>
+                    <div class="transit-badge">飯店換住宿 🧳</div>
+                </div>
+                <div class="transit-route">
+                    <span>京都車站</span>
+                    <span class="transit-arrow">➔ 🚃 ➔</span>
+                    <span>大阪日本橋</span>
+                </div>
+                <div style="font-size: 0.78rem; opacity: 0.9; margin-top: 6px; text-align: center;">
+                    16:50 取行李出發，前往大阪「日本橋」住宿 Check-in 放行李
+                </div>
+            </div>
+
+            <!-- Night Part -->
+            <div class="card">
+                <div class="card-title">DAY 03 晚上｜大阪高空百萬夜景 <span>01.09 (六)</span></div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">16:50</div>
+                        <div class="timeline-title">🧳 京都出發 ➔ 大阪放行李</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">晚上</div>
+                        <div class="timeline-title">🌃 阿倍野 HARUKAS 300 觀景台</div>
+                        <div class="timeline-desc">登上高空觀景台，俯瞰關西壯觀夜景！</div>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Abeno+Harukas" target="_blank" class="btn-map">📍 開啟阿倍野觀景台 地圖</a>
+
+                <div class="highlight-box">
+                    <strong>⭐ 今日重點：</strong><br>
+                    白天餵鹿與品嚐宇治抹茶，傍晚搭車移動至大阪放行李，晚上看百萬夜景！
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 4 TAB -->
+        <div id="tab-d4" class="tab-content">
+            <div class="card">
+                <div class="card-title">DAY 04｜大阪自由探索 <span>01.10 (日) 自由選</span></div>
+                
+                <div style="margin-bottom: 12px;">
+                    <strong style="color: var(--accent-blue);">方案 A：大阪市區吃喝玩樂</strong>
+                    <p style="font-size: 0.85rem; color: #555;">道頓堀跑跑人拍照、心齋橋購物、難波吃章魚燒與大阪燒。</p>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <strong style="color: var(--accent-blue);">方案 B：勝尾寺祈福踏青</strong>
+                    <p style="font-size: 0.85rem; color: #555;">滿山紅色不倒翁達摩，祈求全家必勝平安。</p>
+                </div>
+
+                <div style="margin-bottom: 12px;">
+                    <strong style="color: var(--accent-blue);">方案 C：梅田百貨大採買</strong>
+                    <p style="font-size: 0.85rem; color: #555;">大阪最繁華商圈，一次把伴手禮與服飾補齊。</p>
+                </div>
+
+                <a href="https://maps.google.com/?q=Dotonbori" target="_blank" class="btn-map">📍 開啟道頓堀 Google 地圖</a>
+
+                <div class="highlight-box">
+                    <strong>⭐ 今日重點：</strong><br>
+                    最彈性的一天，視大家前幾天的體力當天早上再決定走哪一個方案！
+                </div>
+            </div>
+        </div>
+
+        <!-- DAY 5 TAB -->
+        <div id="tab-d5" class="tab-content">
+            <div class="card">
+                <div class="card-title">DAY 05｜最後採買與平安賦歸 <span>01.11 (一)</span></div>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="time">上午</div>
+                        <div class="timeline-title">🛍️ 最後採買衝刺</div>
+                        <div class="timeline-desc">住宿附近超市或藥妝店補貨</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">中午</div>
+                        <div class="timeline-title">🧳 回住宿拿行李 ➔ 出發機場</div>
+                        <div class="timeline-desc">搭乘電車前往神戶機場 (UKB)</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">15:00</div>
+                        <div class="timeline-title">✈️ 神戶機場 T2 辦理報到</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">17:30</div>
+                        <div class="timeline-title">🛫 星宇 JX1835 起飛</div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="time">19:50</div>
+                        <div class="timeline-title">🛬 抵達桃園機場 T1</div>
+                        <div class="timeline-desc">平安回家！SEE YOU, JAPAN! 🇯🇵</div>
+                    </div>
+                </div>
+
+                <a href="https://maps.google.com/?q=Kobe+Airport" target="_blank" class="btn-map">📍 開啟神戶機場 Google 地圖</a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JavaScript Fix -->
+    <script>
+        function switchTab(btnElement, tabId) {
+            // Hide all tab contents
+            const contents = document.querySelectorAll('.tab-content');
+            contents.forEach(content => content.classList.remove('active'));
+
+            // Deactivate all tab buttons
+            const buttons = document.querySelectorAll('.tab-btn');
+            buttons.forEach(btn => btn.classList.remove('active'));
+
+            // Show target content
+            const targetContent = document.getElementById('tab-' + tabId);
+            if (targetContent) {
+                targetContent.classList.add('active');
+            }
+
+            // Activate clicked button safely
+            if (btnElement) {
+                btnElement.classList.add('active');
+                btnElement.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+            }
+
+            // Scroll window to top
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
