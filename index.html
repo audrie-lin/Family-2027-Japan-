@@ -248,6 +248,16 @@
         .meal-status{display:inline-block;font-size:.72rem;font-weight:800;padding:2px 7px;border-radius:12px;margin-left:5px}
         .confirmed .meal-status{color:#28623c;background:#d2e8d8}.walkin .meal-status{color:#805516;background:#f5e3bf}.backup .meal-status{color:#4c6075;background:#dce5ee}
         .meal-card p{margin:5px 0 0;color:#555}
+        /* Timeline period tints: subtle morning / midday / afternoon distinction */
+        .timeline-item {
+            border-radius: 8px;
+            padding: 7px 9px;
+            margin-left: 0;
+        }
+        .timeline-item.period-morning { background: #f1f6ff; }
+        .timeline-item.period-midday { background: #fff8e9; }
+        .timeline-item.period-afternoon { background: #f1f8f2; }
+
         /* Transit Visual Divider (D3 to D3 Night) */
         .transit-banner {
             background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
@@ -407,9 +417,7 @@
                     <strong>KOBE 神戶 🇯🇵</strong><br>
                     <span style="color:#ccc;">↓ 🚆</span><br>
                     <span style="color:var(--accent-green); font-weight:bold;">KYOTO 京都</span><br>
-                    <span style="color:#ccc;">↙　　　↘</span><br>
-                    <span style="color:var(--accent-orange);">NARA 奈良</span>　　<span style="color:var(--accent-green);">UJI 宇治</span><br>
-                    <span style="color:#ccc;">↓</span><br>
+                    <span style="color:#ccc;">↓ 🚆</span><br>
                     <span style="color:var(--accent-blue); font-weight:bold;">OSAKA 大阪</span><br>
                     <span style="color:#ccc;">↓ 🚃</span><br>
                     <strong>KOBE 神戶機場</strong><br>
@@ -423,12 +431,12 @@
 <div id="tab-d1" class="tab-content"><div class="card">
 <div class="card-title">DAY 01｜神戶動物王國・前往京都 <span>01.07 (四)</span></div>
 <div class="timeline">
-<div class="timeline-item"><div class="time">07:00</div><div class="timeline-title">✈️ 星宇 JX834 桃園 T1 起飛</div></div>
-<div class="timeline-item"><div class="time">10:30</div><div class="timeline-title">🇯🇵 抵達神戶機場 UKB</div><div class="timeline-desc">入境、領取行李後前往神戶動物王國。</div></div>
-<div class="timeline-item"><div class="time">上午－下午</div><div class="timeline-title">🦦 神戶動物王國</div><div class="timeline-desc">先寄放行李再入園。北入口大型置物櫃 ¥500；大行李箱可在售票處付費寄放，每件 ¥500。</div></div>
+<div class="timeline-item period-morning"><div class="time">07:00</div><div class="timeline-title">✈️ 星宇 JX834 桃園 T1 起飛</div></div>
+<div class="timeline-item period-morning"><div class="time">10:30</div><div class="timeline-title">🇯🇵 抵達神戶機場 UKB</div><div class="timeline-desc">入境、領取行李後前往神戶動物王國。</div></div>
+<div class="timeline-item period-morning"><div class="time">上午－下午</div><div class="timeline-title">🦦 神戶動物王國</div><div class="timeline-desc">先寄放行李再入園。北入口大型置物櫃 ¥500；大行李箱可在售票處付費寄放，每件 ¥500。</div></div>
 <div class="timeline-item"><div class="time">前往三宮後（可選）</div><div class="timeline-title">⛩️ 生田神社</div><div class="timeline-desc">三宮站步行約 8 分鐘，停留約 30 分鐘，可買御守。時間不夠可分隊：想去的人前往，其他人在三宮站等候。</div></div>
-<div class="timeline-item"><div class="time">16:00–17:00</div><div class="timeline-title">🚆 JR 三宮 → 京都</div><div class="timeline-desc">依當天動物王國停留與移動狀況搭乘合適班次。</div></div>
-<div class="timeline-item"><div class="time">傍晚</div><div class="timeline-title">抵達京都・住宿放行李</div><div class="timeline-desc">先安頓小孩與行李，晚餐不再安排額外景點。</div></div></div>
+<div class="timeline-item period-afternoon"><div class="time">16:00–17:00</div><div class="timeline-title">🚆 JR 三宮 → 京都</div><div class="timeline-desc">依當天動物王國停留與移動狀況搭乘合適班次。</div></div>
+<div class="timeline-item period-afternoon"><div class="time">傍晚</div><div class="timeline-title">抵達京都・住宿放行李</div><div class="timeline-desc">先安頓小孩與行李，晚餐不再安排額外景點。</div></div></div>
 <div class="meal-card walkin"><strong>🍖 晚餐｜Aburiya Sanjo 燒肉</strong><span class="meal-status">待確認訂位</span><p>京都三條。可訂位、無需預先付款；確認訂位成功後再標示「已確認」。豬排飯取消。</p></div>
 <div class="meal-card backup"><strong>備案｜三條／河原町家庭餐廳或定食店</strong><span class="meal-status">備案</span><p>若抵達太晚或燒肉候位不合適，優先找座位較多、可快速入座的店；仍視現場人潮。</p></div>
 <a href="https://maps.google.com/?q=Kobe+Animal+Kingdom" target="_blank" class="btn-map">📍 神戶動物王國地圖</a>
@@ -439,12 +447,12 @@
 <div id="tab-d2" class="tab-content"><div class="card">
 <div class="card-title">DAY 02｜慢步調京都 <span>01.08 (五)</span></div>
 <div class="timeline">
-<div class="timeline-item"><div class="time">07:00–07:30</div><div class="timeline-title">起床、早餐、暖身後出發</div><div class="timeline-desc">冬天清晨較冷，不安排 6 點前出門。</div></div>
-<div class="timeline-item"><div class="time">上午</div><div class="timeline-title">⛩️ 清水寺參拜</div><div class="timeline-desc">約 07:00–07:30 出發，依孩子起床與早餐狀況彈性調整。</div></div>
-<div class="timeline-item"><div class="time">接續上午（視體力）</div><div class="timeline-title">下鴨神社</div><div class="timeline-desc">金閣寺取消。若孩子疲累，可直接回住宿休息，不必硬塞第二個景點。</div></div>
-<div class="timeline-item"><div class="time">中午</div><div class="timeline-title">🍲 壽喜燒午餐</div><div class="timeline-desc">平日中午現場碰運氣、不預約；訂位需付訂金且時間不確定。預估約 ¥8,800，先確認小孩低消／兒童計價。</div></div>
-<div class="timeline-item"><div class="time">下午</div><div class="timeline-title">回住宿午休、自由活動</div><div class="timeline-desc">讓孩子補眠，不再安排固定景點。</div></div>
-<div class="timeline-item"><div class="time">傍晚</div><div class="timeline-title">錦市場／河原町自由活動</div><div class="timeline-desc">可先集合吃完再分隊，或分隊逛街後約時間集合；依孩子狀況彈性調整。</div></div></div>
+<div class="timeline-item period-morning"><div class="time">07:00–07:30</div><div class="timeline-title">起床、早餐、暖身後出發</div><div class="timeline-desc">冬天清晨較冷，不安排 6 點前出門。</div></div>
+<div class="timeline-item period-morning"><div class="time">上午</div><div class="timeline-title">⛩️ 清水寺參拜</div><div class="timeline-desc">約 07:00–07:30 出發，依孩子起床與早餐狀況彈性調整。</div></div>
+<div class="timeline-item period-morning"><div class="time">接續上午（視體力）</div><div class="timeline-title">下鴨神社</div><div class="timeline-desc">金閣寺取消。若孩子疲累，可直接回住宿休息，不必硬塞第二個景點。</div></div>
+<div class="timeline-item period-midday"><div class="time">中午</div><div class="timeline-title">🍲 壽喜燒午餐</div><div class="timeline-desc">平日中午現場碰運氣、不預約；訂位需付訂金且時間不確定。預估約 ¥8,800，先確認小孩低消／兒童計價。</div></div>
+<div class="timeline-item period-afternoon"><div class="time">下午</div><div class="timeline-title">回住宿午休、自由活動</div><div class="timeline-desc">讓孩子補眠，不再安排固定景點。</div></div>
+<div class="timeline-item period-afternoon"><div class="time">傍晚</div><div class="timeline-title">錦市場／河原町自由活動</div><div class="timeline-desc">可先集合吃完再分隊，或分隊逛街後約時間集合；依孩子狀況彈性調整。</div></div></div>
 <div class="meal-card walkin"><strong>🍲 午餐｜壽喜燒</strong><span class="meal-status">未訂位・碰運氣</span><p>預算約 ¥8,800；入店前確認兒童低消。若候位過久就啟用備案。</p></div>
 <div class="meal-card backup"><strong>備案｜河原町／祇園家庭餐廳、烏龍麵店</strong><span class="meal-status">備案</span><p>選菜單簡單、翻桌較快的店，避免 8 人帶孩子久候；仍視現場狀況。</p></div>
 <div class="meal-card backup"><strong>🌙 晚餐｜自由安排</strong><span class="meal-status">未安排</span><p>錦市場／河原町附近先吃再分隊，或各自簡單用餐後約定集合時間。</p></div>
@@ -456,30 +464,28 @@
 <div id="tab-d3" class="tab-content"><div class="card">
 <div class="card-title">DAY 03｜奈良・宇治・移動大阪 <span>01.09 (六)</span></div>
 <div class="timeline">
-<div class="timeline-item"><div class="time">06:40</div><div class="timeline-title">起床 → 烏丸線至京都車站</div></div>
-<div class="timeline-item"><div class="time">08:50</div><div class="timeline-title">🚌 跟團上車出發</div></div>
-<div class="timeline-item"><div class="time">10:10</div><div class="timeline-title">🦌 奈良公園／東大寺</div><div class="timeline-desc">看鹿、參拜；依孩子狀況安排休息。大佛布丁、Montbell 圍脖／頭套可採買。</div></div>
-<div class="timeline-item"><div class="time">11:50</div><div class="timeline-title">🍵 宇治散步</div><div class="timeline-desc">抹茶冰淇淋、拉麵；採買焙茶、煎餅。</div></div>
-<div class="timeline-item"><div class="time">14:10</div><div class="timeline-title">⛩️ 伏見稻荷大社</div><div class="timeline-desc">千本鳥居、御守、紀念筷子；不勉強孩子走完整段。</div></div>
-<div class="timeline-item"><div class="time">16:20</div><div class="timeline-title">抵達京都車站／取行李</div></div>
-<div class="timeline-item"><div class="time">16:50 起</div><div class="timeline-title">🚆 京都 → 大阪住宿</div><div class="timeline-desc">前往惠美須町附近放行李、辦理入住。</div></div>
-<div class="timeline-item"><div class="time">晚間</div><div class="timeline-title">心齋橋／梅田自由逛街</div><div class="timeline-desc">寶可夢咖啡廳未訂到，已移除。Harbs 安排在梅田逛街時順路吃，留意排隊；若隊伍太長就改外帶或取消。</div></div></div>
-<div class="meal-card backup"><strong>🍴 午餐｜奈良／宇治行程中自由用餐</strong><span class="meal-status">未安排</span><p>依跟團停留地點和孩子狀況決定；候位過久就選外帶或簡單麵食。</p></div>
-<div class="meal-card confirmed"><strong>🥩 晚餐｜力丸燒肉</strong><span class="meal-status">已確認</span><p>已訂位。依訂位時間安排梅田／心齋橋逛街，預留交通時間。</p></div>
-<div class="meal-card backup"><strong>備案｜餐廳附近簡餐／定食</strong><span class="meal-status">備案</span><p>若跟團延誤，先聯絡餐廳確認是否能保留訂位；無法趕上時再找附近可快速入座的店。</p></div>
+<div class="timeline-item period-morning"><<!-- DAY 3 TAB -->
+<div id="tab-d3" class="tab-content"><div class="card">
+<div class="card-title">DAY 03｜京都退房・移動大阪 <span>01.09 (六)</span></div>
+<div class="timeline">
+<div class="timeline-item"><div class="time">上午</div><div class="timeline-title">🧳 京都住宿退房、整理行李</div><div class="timeline-desc">退房後前往大阪；不安排奈良、宇治或其他跨城市景點，保留移動彈性。</div></div>
+<div class="timeline-item period-midday"><div class="time">中午</div><div class="timeline-title">🚆 京都 → 大阪</div><div class="timeline-desc">移動至大阪，依住宿安排處理行李與入住事宜。</div></div>
+<div class="timeline-item period-afternoon"><div class="time">下午</div><div class="timeline-title">🛍️ 心齋橋自由逛街</div><div class="timeline-desc">以自由購物、休息為主，依大人與孩子的體力彈性分配時間。</div></div>
+<div class="timeline-item period-afternoon"><div class="time">下午／傍晚</div><div class="timeline-title">🍰 梅田 HARBS</div><div class="timeline-desc">移至梅田順路安排；留意現場排隊，若等候時間太長就改外帶或取消，不影響晚餐訂位。</div></div>
+<div class="timeline-item"><div class="time">晚間</div><div class="timeline-title">🥩 力丸燒肉晚餐</div><div class="timeline-desc">已完成訂位，請依訂位時間安排梅田移動與交通，預留全團集合時間。</div></div>
+</div>
+<div class="meal-card backup"><strong>🍴 午餐｜大阪市區自由安排</strong><span class="meal-status">彈性安排</span><p>依移動進度與孩子狀況，選擇方便用餐的店家，不為特定餐廳久候。</p></div>
+<div class="meal-card confirmed"><strong>🥩 晚餐｜力丸燒肉</strong><span class="meal-status">已確認</span><p>已訂位。請以訂位時間為準，預留梅田至餐廳的交通時間。</p></div>
 <a href="https://maps.google.com/?q=Shinsaibashi+Osaka" target="_blank" class="btn-map">📍 心齋橋地圖</a>
-<div class="highlight-box"><strong>⭐ 今日重點：</strong><br>寶可夢咖啡廳取消。Harbs 移至梅田，力丸燒肉已訂位。</div>
+<a href="https://maps.google.com/?q=Umeda+Osaka" target="_blank" class="btn-map">📍 梅田地圖</a>
+<div class="highlight-box"><strong>⭐ 今日重點：</strong><br>京都直接移動大阪；取消奈良、宇治、伏見稻荷與寶可夢咖啡廳。心齋橋自由逛街，HARBS 改至梅田，晚餐力丸已確認訂位。</div>
 </div></div>
 
-        <!-- DAY 4 TAB -->
-<div id="tab-d4" class="tab-content"><div class="card">
-<div class="card-title">DAY 04｜勝尾寺・達摩祈福 <span>01.10 (日)</span></div>
-<div class="timeline">
-<div class="timeline-item"><div class="time">早上</div><div class="timeline-title">住宿出發 → 箕面萱野站</div><div class="timeline-desc">若選擇公車，08:40 前抵達；第一班約 09:00，假日人潮多。</div></div>
+        v class="time">早上</div><div class="timeline-title">住宿出發 → 箕面萱野站</div><div class="timeline-desc">若選擇公車，08:40 前抵達；第一班約 09:00，假日人潮多。</div></div>
 <div class="timeline-item"><div class="time">去程首選</div><div class="timeline-title">🚕 兩台計程車 → 勝尾寺</div><div class="timeline-desc">約 ¥3,400／台、車程約 20 分鐘；星期日避免排隊等公車。</div></div>
-<div class="timeline-item"><div class="time">上午－中午</div><div class="timeline-title">⛩️ 勝尾寺參拜、達摩祈福</div><div class="timeline-desc">保留拍照、買達摩與休息時間，留意坡道與孩子步行體力。</div></div>
+<div class="timeline-item period-morning"><div class="time">上午－中午</div><div class="timeline-title">⛩️ 勝尾寺參拜、達摩祈福</div><div class="timeline-desc">保留拍照、買達摩與休息時間，留意坡道與孩子步行體力。</div></div>
 <div class="timeline-item"><div class="time">回程</div><div class="timeline-title">公車或計程車視人潮決定</div><div class="timeline-desc">計程車可能需等約 20 分鐘；搭公車則預留候車與排隊時間。</div></div>
-<div class="timeline-item"><div class="time">下午／晚上</div><div class="timeline-title">回大阪市區自由活動</div><div class="timeline-desc">依全團體力決定休息、採買或用餐。</div></div></div>
+<div class="timeline-item period-afternoon"><div class="time">下午／晚上</div><div class="timeline-title">回大阪市區自由活動</div><div class="timeline-desc">依全團體力決定休息、採買或用餐。</div></div></div>
 <div class="meal-card backup"><strong>🍴 午餐｜箕面／回大阪途中簡餐</strong><span class="meal-status">未安排</span><p>選擇可快速入座的麵食、簡餐或外帶，不為特定餐廳久候。</p></div>
 <div class="meal-card backup"><strong>🌙 晚餐｜大阪住宿周邊</strong><span class="meal-status">未安排</span><p>回程後視體力就近用餐，優先選座位較多、菜單容易選的家庭餐廳。</p></div>
 <div class="highlight-box"><strong>⚠️ 交通重要提醒：</strong><br>勝尾寺公車自 2026/10 起無現金，只收交通 IC 卡，車上不能儲值。出發前確認全員 ICOCA 餘額。若搭公車，08:40 前到箕面萱野站；假日人多請預留排隊時間。</div>
@@ -491,11 +497,11 @@
 <div class="card-title">DAY 05｜難波最後採買・前往神戶機場 <span>01.11 (一) 成人之日</span></div>
 <div class="tag-highlight">🇯🇵 日本國定假日，市區與交通可能較擁擠；採買提早收尾。</div>
 <div class="timeline">
-<div class="timeline-item"><div class="time">上午</div><div class="timeline-title">⛩️ 難波八阪神社</div><div class="timeline-desc">保留上午參拜與拍照。</div></div>
-<div class="timeline-item"><div class="time">上午</div><div class="timeline-title">木津市場：先確認營業日</div><div class="timeline-desc">1/11 為國定假日，未確認官方營業日曆前，不列為必去；若休市就改在住宿附近早餐。</div></div>
-<div class="timeline-item"><div class="time">中午前</div><div class="timeline-title">🛍️ 難波最後採買、簡單午餐</div><div class="timeline-desc">提早收尾，避免假日人潮影響前往機場。</div></div>
-<div class="timeline-item"><div class="time">13:30</div><div class="timeline-title">🧳 離開難波 → 神戶機場</div><div class="timeline-desc">8 人同行且有托運行李，預留交通、集合及報到時間。</div></div>
-<div class="timeline-item"><div class="time">17:30</div><div class="timeline-title">✈️ 星宇 JX1835 神戶機場 T2 起飛</div></div>
+<div class="timeline-item period-morning"><div class="time">上午</div><div class="timeline-title">⛩️ 難波八阪神社</div><div class="timeline-desc">保留上午參拜與拍照。</div></div>
+<div class="timeline-item period-morning"><div class="time">上午</div><div class="timeline-title">木津市場：先確認營業日</div><div class="timeline-desc">1/11 為國定假日，未確認官方營業日曆前，不列為必去；若休市就改在住宿附近早餐。</div></div>
+<div class="timeline-item period-midday"><div class="time">中午前</div><div class="timeline-title">🛍️ 難波最後採買、簡單午餐</div><div class="timeline-desc">提早收尾，避免假日人潮影響前往機場。</div></div>
+<div class="timeline-item period-midday"><div class="time">13:30</div><div class="timeline-title">🧳 離開難波 → 神戶機場</div><div class="timeline-desc">8 人同行且有托運行李，預留交通、集合及報到時間。</div></div>
+<div class="timeline-item period-afternoon"><div class="time">17:30</div><div class="timeline-title">✈️ 星宇 JX1835 神戶機場 T2 起飛</div></div>
 <div class="timeline-item"><div class="time">19:50</div><div class="timeline-title">🛬 抵達桃園機場 T1</div><div class="timeline-desc">平安回家！SEE YOU, JAPAN! 🇯🇵</div></div></div>
 <div class="meal-card backup"><strong>🍱 午餐｜難波／機場移動前簡餐</strong><span class="meal-status">未安排</span><p>建議離開難波前簡單吃完；選商場美食街、連鎖定食或外帶，避免 8 人臨時找位久候。</p></div>
 <a href="https://maps.google.com/?q=Namba+Yasaka+Shrine" target="_blank" class="btn-map">📍 難波八阪神社地圖</a>
