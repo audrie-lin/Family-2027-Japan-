@@ -360,6 +360,9 @@
         .todo-row.todo-done>strong{text-decoration:line-through;color:#64736a}
         .todo-row.todo-done .todo-deadline{color:#43845b}
         .todo-row p{margin-top:3px;color:#59636e}
+        .todo-intro{font-size:.78rem;color:#68737d;margin:0 0 8px}
+        .todo-owner{display:inline-block;margin-top:5px;font-size:.74rem;color:#7a6470;background:#f5f0f3;border-radius:10px;padding:2px 7px}
+        .todo-row.todo-done .todo-owner{color:#43845b;background:#e8f3eb}
         .todo-deadline{display:block;color:#b33a2c;font-size:.78rem;font-weight:700;margin-top:2px}
         .todo-sync-status{display:inline-block;margin:5px 0 0 6px;padding:3px 8px;border-radius:12px;background:#e8f3eb;color:#27613a;font-size:.74rem;font-weight:700}
         .pending-summary .card-title{margin-bottom:6px}
@@ -396,12 +399,14 @@
         <!-- PREP TAB -->
         <div id="tab-prep" class="tab-content active">
             <div class="card pending-summary" id="pending-summary">
-                <div class="card-title">⏳ 出發前待確認 <span>依期限排序｜8 人同行</span></div>
-                <div class="todo-row"><strong>1. モリタ屋 木屋町店午餐訂位</strong><span class="todo-deadline">期限：建議盡快</span><p>1/8 12:30、8 人（5 大 3 小）；詢問 8 人包廂與兒童計價。負責人：待指定</p></div>
-                <div class="todo-row"><strong>2. Suitcase Express Japan 行李配送預約</strong><span class="todo-deadline">期限：1/8 17:00 前（日本時間）</span><p>確認京都端 10:00 前取件、大阪端 16:00–17:00 面交；並先詢問十日戎交通管制期間的實際交接位置。<br><a href="https://suitcaseexpress.jp/ja" target="_blank">官方網站／預約</a>　負責人：待指定</p></div>
-                <div class="todo-row"><strong>3. Ganko Sanjo 晚餐座位</strong><span class="todo-deadline">期限：出發前確認</span><p>確認 8 人座位安排；若無法安排，依原有備案處理。負責人：待指定</p></div>
-                <div class="todo-row"><strong>4. átoa 水族館暫定行程</strong><span class="todo-deadline">期限：出發前確認</span><p>確認是否維持暫定安排及當日交通。負責人：待指定</p></div>
-                <div class="todo-row"><strong>5. 1/10 計程車接送</strong><span class="todo-deadline">期限：出發前確認</span><p>確認兩台車能否在十日戎道路管制期間接送住宿周邊。負責人：待指定</p></div>
+                <div class="card-title">⏳ 出發前待辦 <span>只列需要預約、決定或確認的事項｜8 人同行</span></div>
+                <p class="todo-intro">一般景點與交通節點不逐項指派負責人；以下才是需要團員認領的實際待辦。勾選後會同步更新對應日期的行程狀態。</p>
+                <div class="todo-row" data-task-id="moritaya"><strong>1. モリタ屋 木屋町店午餐訂位</strong><span class="todo-deadline">期限：建議盡快</span><p>1/8 12:30、8 人（5 大 3 小）；詢問 8 人包廂與兒童計價。</p><span class="todo-owner">分工：待認領</span></div>
+                <div class="todo-row" data-task-id="luggage"><strong>2. Suitcase Express Japan 行李配送預約</strong><span class="todo-deadline">期限：1/8 17:00 前（日本時間）</span><p>確認京都端 10:00 前取件、大阪端 16:00–17:00 面交，以及十日戎管制期間的交接位置。<br><a href="https://suitcaseexpress.jp/ja" target="_blank">官方網站／預約</a></p><span class="todo-owner">分工：待認領</span></div>
+                <div class="todo-row" data-task-id="ganko"><strong>3. Ganko Sanjo 晚餐座位</strong><span class="todo-deadline">期限：出發前確認</span><p>確認 8 人座位安排；若無法安排，依原有備案處理。</p><span class="todo-owner">分工：待認領</span></div>
+                <div class="todo-row" data-task-id="atoa"><strong>4. átoa 水族館暫定行程</strong><span class="todo-deadline">期限：出發前確認</span><p>確認是否維持暫定安排及當日交通。</p><span class="todo-owner">分工：待認領</span></div>
+                <div class="todo-row" data-task-id="taxi"><strong>5. 1/10 計程車接送</strong><span class="todo-deadline">期限：出發前確認</span><p>確認兩台車能否在十日戎道路管制期間接送住宿周邊，以及回程安排。</p><span class="todo-owner">分工：待認領</span></div>
+                <div class="todo-row" data-task-id="airport"><strong>6. 1/11 難波 → 神戶機場交通</strong><span class="todo-deadline">期限：出發前確認</span><p>確認 8 人帶行李前往神戶機場的鐵路路線、班次與轉乘緩衝。</p><span class="todo-owner">分工：待認領</span></div>
             </div>
             <!-- Flights -->
             <div class="card">
@@ -734,14 +739,14 @@
             return null;
         }
         function pointStatus(text,day){
-            if(/Moritaya|モリタ屋/.test(text))return {label:"⏳ 待確認｜盡快訂位・負責人：待指定",kind:"pending"};
-            if(/行李交接|Suitcase Express|配送預約/.test(text))return {label:"⏳ 待確認｜1/8 17:00 前・負責人：待指定",kind:"pending"};
+            if(/Moritaya|モリタ屋/.test(text))return {label:"⏳ 待訂位",kind:"pending"};
+            if(/行李交接|Suitcase Express|配送預約/.test(text))return {label:"⏳ 待確認配送",kind:"pending"};
             if(/Aburiya|力丸燒肉|力丸/.test(text))return {label:"✅ 已訂",kind:"confirmed"};
-            if(/Ganko/.test(text))return {label:"⏳ 待確認｜出發前確認 8 人座位・負責人：待指定",kind:"pending"};
+            if(/Ganko/.test(text))return {label:"⏳ 待確認座位",kind:"pending"};
             if(/串かつだるま|串カツ田中|晚餐備選/.test(text))return {label:"🔀 二選一",kind:"choice"};
             if(/生田神社|下鴨神社|可選|自由活動|午休|購物|自由逛街|回大阪市區/.test(text))return {label:"💤 可跳過",kind:"skip"};
             if(/JX834|JX1835|星宇|機場/.test(text))return {label:"✅ 已訂",kind:"confirmed"};
-            return {label:"⏳ 待確認｜出發前確認・負責人：待指定",kind:"pending"};
+            return null;
         }
         function addRouteNote(item,day,title){
             const desc=item.querySelector(".timeline-desc");
@@ -759,11 +764,11 @@
         }
         function enhanceTripMobileView(){
             const days=[
-                {id:"d1",date:"1/7（四）｜神戶 → 京都",depart:"04:30 桃園機場集合",alert:"10:30 抵達神戶；先到三宮寄放大型行李。átoa 暫定，生田神社視時間與體力。",pending:"átoa 是否維持暫定安排；Aburiya 晚餐已訂。"},
-                {id:"d2",date:"1/8（五）｜京都",depart:"07:00–07:30 早餐後出發",alert:"清水寺至下鴨神社交通預留 40–50 分鐘；下午回住宿午休。",pending:"Moritaya 12:30、8 人午餐尚未訂位，建議盡快處理。"},
+                {id:"d1",date:"1/7（四）｜神戶 → 京都",depart:"04:30 桃園機場集合",alert:"10:30 抵達神戶；先到三宮寄放大型行李。átoa 暫定，生田神社視時間與體力。",pending:""},
+                {id:"d2",date:"1/8（五）｜京都",depart:"07:00–07:30 早餐後出發",alert:"清水寺至下鴨神社交通預留 40–50 分鐘；下午回住宿午休。",pending:""},
                 {id:"d3",date:"1/9（六）｜京都 → 大阪",depart:"09:30 左右離開京都住宿",alert:"今宮戎神社十日戎期間，住宿周邊可能人多。",pending:""},
-                {id:"d4",date:"1/10（日）｜大阪／勝尾寺",depart:"上午出發（時間待確認）",alert:"今宮戎神社十日戎期間，住宿周邊可能人多。計程車上車點需避開管制路段。",pending:"確認兩台計程車接送方式與回程安排；負責人：待指定。"},
-                {id:"d5",date:"1/11（一）｜大阪 → 神戶機場",depart:"13:30 離開難波",alert:"今宮戎神社十日戎期間，住宿周邊可能人多；成人之日亦可能較擁擠。",pending:"確認拉行李至車站的步行路線與鐵路班次；負責人：待指定。"}
+                {id:"d4",date:"1/10（日）｜大阪／勝尾寺",depart:"上午出發（時間待確認）",alert:"今宮戎神社十日戎期間，住宿周邊可能人多。計程車上車點需避開管制路段。",pending:""},
+                {id:"d5",date:"1/11（一）｜大阪 → 神戶機場",depart:"13:30 離開難波",alert:"今宮戎神社十日戎期間，住宿周邊可能人多；成人之日亦可能較擁擠。",pending:""}
             ];
             days.forEach(day=>{
                 const tab=document.getElementById("tab-"+day.id);
@@ -798,10 +803,12 @@
                     meta.className="point-meta";
                     if(!isRoute){
                         const st=pointStatus(fullText,day.id);
-                        const badge=document.createElement("span");
-                        badge.className="point-status "+st.kind;
-                        badge.textContent=st.label;
-                        meta.appendChild(badge);
+                        if(st){
+                            const badge=document.createElement("span");
+                            badge.className="point-status "+st.kind;
+                            badge.textContent=st.label;
+                            meta.appendChild(badge);
+                        }
                     }else{
                         const badge=document.createElement("span");
                         badge.className="point-status";
@@ -836,11 +843,12 @@
         }
         function setupTodoSync(){
             const tasks=[
-                {id:"moritaya",match:/モリタ屋|Moritaya/,section:/モリタ屋|Moritaya/},
-                {id:"luggage",match:/Suitcase Express Japan 行李配送預約/,section:/Suitcase Express Japan|行李宅配/},
-                {id:"ganko",match:/Ganko Sanjo 晚餐座位/,section:/Ganko Sanjo/},
-                {id:"atoa",match:/átoa 水族館暫定行程/,section:/átoa|水族館/},
-                {id:"taxi",match:/1\/10 計程車接送/,section:/兩台計程車|計程車.*勝尾寺/}
+                {id:"moritaya",day:"d2",match:/モリタ屋 木屋町店午餐訂位/,section:/モリタ屋|Moritaya/,done:"✓ 已確認訂位",pending:"⏳ 待訂位"},
+                {id:"luggage",day:"d3",match:/Suitcase Express Japan 行李配送預約/,section:/Suitcase Express|行李配送|行李宅配/,done:"✓ 已確認配送",pending:"⏳ 待確認配送"},
+                {id:"ganko",day:"d2",match:/Ganko Sanjo 晚餐座位/,section:/Ganko Sanjo/,done:"✓ 已確認座位",pending:"⏳ 待確認座位"},
+                {id:"atoa",day:"d1",match:/átoa 水族館暫定行程/,section:/átoa 水族館/,done:"✓ 已確認安排",pending:"⏳ 暫定・待確認"},
+                {id:"taxi",day:"d4",match:/1\/10 計程車接送/,section:/兩台計程車.*勝尾寺/,done:"✓ 已確認接送",pending:"⏳ 待確認接送"},
+                {id:"airport",day:"d5",match:/1\/11 難波 → 神戶機場交通/,section:/離開難波/,done:"✓ 已確認交通",pending:"⏳ 待確認交通"}
             ];
             const storageKey="familyJapan2027TodoStatus";
             let saved={};
@@ -851,46 +859,41 @@
                 if(!row)return;
                 const checkbox=document.createElement("input");
                 checkbox.type="checkbox";checkbox.className="todo-check";
-                checkbox.setAttribute("aria-label","標記"+row.querySelector("strong")?.textContent+"為已確認");
+                checkbox.setAttribute("aria-label","標記"+row.querySelector("strong")?.textContent+"為已完成");
                 checkbox.checked=saved[task.id]===true;
                 row.prepend(checkbox);
-                const targets=[...document.querySelectorAll("#tab-d1 .timeline-item,#tab-d2 .timeline-item,#tab-d2 .meal-card,#tab-d3 .timeline-item,#tab-d3 .meal-card,#tab-d4 .timeline-item,#tab-d4 .meal-card")].filter(el=>task.section.test(el.textContent));
+                const title=row.querySelector("strong");
+                let rowStatus=row.querySelector(".todo-sync-status");
+                if(!rowStatus){rowStatus=document.createElement("span");rowStatus.className="todo-sync-status";title.after(rowStatus);}
+                const targets=[...document.querySelectorAll("#tab-"+task.day+" .timeline-item,#tab-"+task.day+" .meal-card")].filter(el=>task.section.test(el.textContent));
                 const apply=()=>{
                     row.classList.toggle("todo-done",checkbox.checked);
-                    const title=row.querySelector("strong");
-                    if(title){
-                        let mark=row.querySelector(".todo-sync-status");
-                        if(checkbox.checked){
-                            if(!mark){mark=document.createElement("span");mark.className="todo-sync-status";title.after(mark);}
-                            mark.textContent="✓ 已確認";
-                        }else if(mark)mark.remove();
-                    }
+                    rowStatus.textContent=checkbox.checked?"✓ 已完成":"⏳ 待處理";
+                    const owner=row.querySelector(".todo-owner");
+                    if(owner)owner.textContent=checkbox.checked?"分工：已完成":"分工：待認領";
                     targets.forEach(el=>{
-                        const badge=el.querySelector(".point-status");
-                        if(badge && (task.id!=="luggage"&&task.id!=="taxi")){
-                            badge.classList.toggle("confirmed",checkbox.checked);
-                            badge.classList.toggle("pending",!checkbox.checked);
-                            badge.textContent=checkbox.checked?"✅ 已確認":"⏳ 待確認｜出發前確認・負責人：待指定";
-                        }
-                        if(task.id==="luggage"||task.id==="taxi"){
-                            const meta=el.querySelector(".point-meta");
+                        const isRoute=el.classList.contains("is-route")||/計程車|離開難波|行李/.test(el.querySelector(".timeline-title")?.textContent||"");
+                        const meta=el.querySelector(".point-meta");
+                        if(isRoute){
                             if(meta){
-                                let status=meta.querySelector(".todo-sync-status");
-                                if(checkbox.checked){
-                                    if(!status){status=document.createElement("span");status.className="todo-sync-status";meta.appendChild(status);}
-                                    status.textContent="✓ 已確認";
-                                }else if(status)status.remove();
+                                let marker=meta.querySelector(".todo-sync-status");
+                                if(!marker){marker=document.createElement("span");marker.className="todo-sync-status";meta.appendChild(marker);}
+                                marker.textContent=checkbox.checked?task.done:task.pending;
+                            }
+                        }else if(el.classList.contains("timeline-item")){
+                            if(meta){
+                                let badge=meta.querySelector(".point-status");
+                                if(!badge){badge=document.createElement("span");badge.className="point-status pending";meta.prepend(badge);}
+                                badge.classList.toggle("confirmed",checkbox.checked);
+                                badge.classList.toggle("pending",!checkbox.checked);
+                                badge.textContent=checkbox.checked?task.done:task.pending;
                             }
                         }
                         const mealStatus=el.querySelector(".meal-status");
                         if(mealStatus){
-                            if(checkbox.checked){mealStatus.textContent="✅ 已確認";el.classList.remove("pending");el.classList.add("confirmed");}
-                            else{
-                                if(task.id==="moritaya")mealStatus.textContent="待訂位｜建議盡快預約";
-                                if(task.id==="luggage")mealStatus.textContent="待總覽勾選確認";
-                                if(task.id==="ganko")mealStatus.textContent="主選項・建議先確認 8 人座位";
-                                el.classList.remove("confirmed");el.classList.add("pending");
-                            }
+                            mealStatus.textContent=checkbox.checked?task.done:task.pending;
+                            el.classList.toggle("confirmed",checkbox.checked);
+                            el.classList.toggle("pending",!checkbox.checked);
                         }
                     });
                 };
