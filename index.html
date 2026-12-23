@@ -354,10 +354,14 @@
         .route-strip{margin-top:8px;padding:7px 9px;border-radius:7px;background:#f0f5f8;color:#35556c;font-size:.78rem;border-left:3px solid #7e9eb6}
         .timeline-item.is-route{padding:8px 9px 9px;background:#f7f9fb;border-radius:8px;margin:0 0 13px}
         .timeline-item.is-route::before{background:#5684a8}
-        .todo-row{padding:9px 0;border-top:1px solid #edf0f2;font-size:.84rem}
+        .todo-row{position:relative;padding:12px 0 12px 34px;border-top:1px solid #edf0f2;font-size:.84rem}
         .todo-row:first-of-type{border-top:0}
+        .todo-check{position:absolute;left:2px;top:13px;width:22px;height:22px;accent-color:#43845b;cursor:pointer}
+        .todo-row.todo-done>strong{text-decoration:line-through;color:#64736a}
+        .todo-row.todo-done .todo-deadline{color:#43845b}
         .todo-row p{margin-top:3px;color:#59636e}
         .todo-deadline{display:block;color:#b33a2c;font-size:.78rem;font-weight:700;margin-top:2px}
+        .todo-sync-status{display:inline-block;margin:5px 0 0 6px;padding:3px 8px;border-radius:12px;background:#e8f3eb;color:#27613a;font-size:.74rem;font-weight:700}
         .pending-summary .card-title{margin-bottom:6px}
         .festival-alert{margin:0 0 12px;padding:9px 11px;background:#fff4e8;border:1px solid #f1d6b7;border-left:4px solid #c77b27;border-radius:8px;font-size:.83rem;color:#704515}
         .meal-card details{margin-top:7px}
@@ -862,7 +866,74 @@
                 });
             });
         }
-        document.addEventListener("DOMContentLoaded", () => { enhanceTripMobileView(); loadTripWeather(false); });
+        function setupTodoSync(){
+            const tasks=[
+                {id:"moritaya",match:/モリタ屋|Moritaya/,section:/モリタ屋|Moritaya/},
+                {id:"luggage",match:/Suitcase Express Japan 行李配送預約/,section:/Suitcase Express Japan|行李宅配/},
+                {id:"ganko",match:/Ganko Sanjo 晚餐座位/,section:/Ganko Sanjo/},
+                {id:"atoa",match:/átoa 水族館暫定行程/,section:/átoa|水族館/},
+                {id:"taxi",match:/1\/10 計程車接送/,section:/兩台計程車|計程車.*勝尾寺/}
+            ];
+            const storageKey="familyJapan2027TodoStatus";
+            let saved={};
+            try{saved=JSON.parse(localStorage.getItem(storageKey)||"{}")||{};}catch(e){saved={};}
+            const rows=[...document.querySelectorAll("#pending-summary .todo-row")];
+            tasks.forEach(task=>{
+                const row=rows.find(el=>task.match.test(el.textContent));
+                if(!row)return;
+                const checkbox=document.createElement("input");
+                checkbox.type="checkbox";checkbox.className="todo-check";
+                checkbox.setAttribute("aria-label","標記"+row.querySelector("strong")?.textContent+"為已確認");
+                checkbox.checked=saved[task.id]===true;
+                row.prepend(checkbox);
+                const targets=[...document.querySelectorAll("#tab-d1 .timeline-item,#tab-d2 .timeline-item,#tab-d2 .meal-card,#tab-d3 .timeline-item,#tab-d4 .timeline-item,#tab-d4 .meal-card")].filter(el=>task.section.test(el.textContent));
+                const apply=()=>{
+                    row.classList.toggle("todo-done",checkbox.checked);
+                    const title=row.querySelector("strong");
+                    if(title){
+                        let mark=row.querySelector(".todo-sync-status");
+                        if(checkbox.checked){
+                            if(!mark){mark=document.createElement("span");mark.className="todo-sync-status";title.after(mark);}
+                            mark.textContent="✓ 已確認";
+                        }else if(mark)mark.remove();
+                    }
+                    targets.forEach(el=>{
+                        const badge=el.querySelector(".point-status");
+                        if(badge && (task.id!=="luggage"&&task.id!=="taxi")){
+                            badge.classList.toggle("confirmed",checkbox.checked);
+                            badge.classList.toggle("pending",!checkbox.checked);
+                            badge.textContent=checkbox.checked?"✅ 已確認":"⏳ 待確認｜出發前確認・負責人：待指定";
+                        }
+                        if(task.id==="luggage"||task.id==="taxi"){
+                            const meta=el.querySelector(".point-meta");
+                            if(meta){
+                                let status=meta.querySelector(".todo-sync-status");
+                                if(checkbox.checked){
+                                    if(!status){status=document.createElement("span");status.className="todo-sync-status";meta.appendChild(status);}
+                                    status.textContent="✓ 已確認";
+                                }else if(status)status.remove();
+                            }
+                        }
+                        const mealStatus=el.querySelector(".meal-status");
+                        if(mealStatus){
+                            if(checkbox.checked){mealStatus.textContent="✅ 已確認";el.classList.remove("pending");el.classList.add("confirmed");}
+                            else{
+                                if(task.id==="moritaya")mealStatus.textContent="待訂位｜建議盡快預約";
+                                if(task.id==="ganko")mealStatus.textContent="主選項・建議先確認 8 人座位";
+                                el.classList.remove("confirmed");el.classList.add("pending");
+                            }
+                        }
+                    });
+                };
+                checkbox.addEventListener("change",()=>{
+                    saved[task.id]=checkbox.checked;
+                    try{localStorage.setItem(storageKey,JSON.stringify(saved));}catch(e){}
+                    apply();
+                });
+                apply();
+            });
+        }
+        document.addEventListener("DOMContentLoaded", () => { enhanceTripMobileView(); setupTodoSync(); loadTripWeather(false); });
     </script>
 </body>
 </html>
