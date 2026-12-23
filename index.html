@@ -335,6 +335,36 @@
         .prep-note { background:#fff8e8; border-left:3px solid #e6b64c; padding:9px 11px; border-radius:6px; font-size:.8rem; color:#6f5a2b; margin-top:10px; }
         .copy-line { font-size:.82rem; line-height:1.65; overflow-wrap:anywhere; }
         @media (max-width:600px) { .weather-grid { grid-template-columns:1fr; } .weather-city { padding:9px 11px; } }
+    
+        /* Mobile-first daily cards and point metadata */
+        .today-card{background:#f5f8fc;border:1px solid #dce7f2;border-left:4px solid #2f6fae;border-radius:10px;padding:12px 13px;margin:0 0 14px;font-size:.86rem}
+        .today-card h3{font-size:1rem;color:#234b70;margin-bottom:7px}
+        .today-grid{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-bottom:8px}
+        .today-cell{background:#fff;border-radius:7px;padding:7px 8px}
+        .today-cell strong{display:block;font-size:.72rem;color:#718096;margin-bottom:2px}
+        .today-alert{background:#fff6e8;border-left:3px solid #d38b2f;border-radius:0 6px 6px 0;padding:7px 9px;margin-top:7px}
+        .today-pending{font-size:.82rem;margin-top:6px}
+        .point-meta{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:7px}
+        .point-status{display:inline-flex;align-items:center;border-radius:20px;padding:3px 8px;font-size:.73rem;font-weight:700;background:#eef2f6;color:#445}
+        .point-status.pending{background:#fff0ed;color:#a93226}
+        .point-status.confirmed{background:#e8f3eb;color:#27613a}
+        .point-status.choice{background:#fff3df;color:#9a5a00}
+        .point-status.skip{background:#eef2f6;color:#66717d}
+        .point-map{display:inline-flex;align-items:center;border:1px solid #d0e3ff;background:#ebf5ff;color:#2165a0;text-decoration:none;border-radius:18px;padding:3px 9px;font-size:.73rem;font-weight:700}
+        .route-strip{margin-top:8px;padding:7px 9px;border-radius:7px;background:#f0f5f8;color:#35556c;font-size:.78rem;border-left:3px solid #7e9eb6}
+        .timeline-item.is-route{padding:8px 9px 9px;background:#f7f9fb;border-radius:8px;margin:0 0 13px}
+        .timeline-item.is-route::before{background:#5684a8}
+        .todo-row{padding:9px 0;border-top:1px solid #edf0f2;font-size:.84rem}
+        .todo-row:first-of-type{border-top:0}
+        .todo-row p{margin-top:3px;color:#59636e}
+        .todo-deadline{display:block;color:#b33a2c;font-size:.78rem;font-weight:700;margin-top:2px}
+        .pending-summary .card-title{margin-bottom:6px}
+        .festival-alert{margin:0 0 12px;padding:9px 11px;background:#fff4e8;border:1px solid #f1d6b7;border-left:4px solid #c77b27;border-radius:8px;font-size:.83rem;color:#704515}
+        .meal-card details{margin-top:7px}
+        .meal-card details summary{cursor:pointer;color:#315f87;font-weight:700;font-size:.8rem;padding:5px 0}
+        .meal-card details .meal-extra{padding-top:5px}
+        @media(max-width:380px){.today-grid{grid-template-columns:1fr}.today-card{padding:10px}}
+
     </style>
 </head>
 <body>
@@ -361,6 +391,14 @@
 
         <!-- PREP TAB -->
         <div id="tab-prep" class="tab-content active">
+            <div class="card pending-summary" id="pending-summary">
+                <div class="card-title">⏳ 出發前待確認 <span>依期限排序｜8 人同行</span></div>
+                <div class="todo-row"><strong>1. モリタ屋 木屋町店午餐訂位</strong><span class="todo-deadline">期限：建議盡快</span><p>1/8 12:30、8 人（5 大 3 小）；詢問 8 人包廂與兒童計價。負責人：待指定</p></div>
+                <div class="todo-row"><strong>2. Suitcase Express Japan 行李配送預約</strong><span class="todo-deadline">期限：1/8 17:00 前（日本時間）</span><p>確認京都端 10:00 前取件、大阪端 16:00–17:00 面交；並先詢問十日戎交通管制期間的實際交接位置。<br><a href="https://suitcaseexpress.jp/ja" target="_blank">官方網站／預約</a>　負責人：待指定</p></div>
+                <div class="todo-row"><strong>3. Ganko Sanjo 晚餐座位</strong><span class="todo-deadline">期限：出發前確認</span><p>確認 8 人座位安排；若無法安排，依原有備案處理。負責人：待指定</p></div>
+                <div class="todo-row"><strong>4. átoa 水族館暫定行程</strong><span class="todo-deadline">期限：出發前確認</span><p>確認是否維持暫定安排及當日交通。負責人：待指定</p></div>
+                <div class="todo-row"><strong>5. 1/10 計程車接送</strong><span class="todo-deadline">期限：出發前確認</span><p>確認兩台車能否在十日戎道路管制期間接送住宿周邊。負責人：待指定</p></div>
+            </div>
             <!-- Flights -->
             <div class="card">
                 <div class="card-title">✈️ 星宇航空 (STARLUX) <span>神戶機場 UKB</span></div>
@@ -400,24 +438,21 @@
                 <div class="prep-note">資料來源：Open-Meteo。1/11 等超出 16 天預報範圍時會暫時顯示尚未開放；出發前 3–5 天與前一晚再更新確認。</div>
             </div>
 
-            <!-- Stay -->
+            <!-- Stay: public-safe summary only -->
             <div class="card">
-                <div class="card-title">🏠 住宿資訊</div>
+                <div class="card-title">🏠 住宿區域與最近車站</div>
                 <div style="margin-bottom: 12px;">
-                    <strong>📍 京都住宿 (01/07 - 01/09)：</strong><br>
-                    <span style="font-size: 0.85rem; color: #555;">SAY｜祇園・八坂神社徒歩2分 (獨棟可住9人)</span>
-                    <div class="copy-line"><strong>入住／退房：</strong>1/7–1/9<br><strong>住宿地址：</strong>347-14 Gionmachi Kitagawa, Higashiyama Ward, Kyoto, Kyoto 605-0073<br><strong>緊急聯絡（僅限緊急情況）：</strong>osaka.matatabi@gmail.com／+81-50-6877-5948</div>
-                    <a href="https://www.airbnb.com.tw/rooms/1096060942608375444" target="_blank" class="btn-map">🏠 開啟京都 Airbnb 訂房頁</a>
-                    <a href="https://maps.google.com/?q=347-14+Gionmachi+Kitagawa+Higashiyama+Kyoto+605-0073" target="_blank" class="btn-map">🗺️ Google Maps 導航</a>
+                    <strong>📍 京都住宿｜1/7–1/9</strong><br>
+                    <span style="font-size: 0.88rem; color: #555;">祇園・八坂神社周邊</span>
+                    <div class="copy-line"><strong>最近車站：</strong>京阪電車 祇園四條站</div>
                 </div>
                 <hr style="border: none; border-top: 1px solid #eee; margin: 10px 0;">
                 <div>
-                    <strong>📍 大阪住宿 (01/09 - 01/11)：</strong><br>
-                    <span style="font-size: 0.85rem; color: #555;">79㎡｜惠美須町站 1 分鐘 (近通天閣/黑門市場)</span>
-                    <div class="copy-line"><strong>入住／退房：</strong>1/9–1/11<br><strong>住宿地址：</strong>5-chōme-13-6 Nipponbashi, Osaka, Osaka 556-0005</div>
-                    <a href="https://www.airbnb.com.tw/rooms/1690957739906028666" target="_blank" class="btn-map">🏠 開啟大阪 Airbnb 訂房頁</a>
-                    <a href="https://maps.google.com/?q=5-chome-13-6+Nipponbashi+Osaka+556-0005" target="_blank" class="btn-map">🗺️ Google Maps 導航</a>
+                    <strong>📍 大阪住宿｜1/9–1/11</strong><br>
+                    <span style="font-size: 0.88rem; color: #555;">日本橋・惠美須町周邊</span>
+                    <div class="copy-line"><strong>最近車站：</strong>大阪 Metro 惠美須町站</div>
                 </div>
+                <p class="prep-note">公開頁面不顯示完整地址、精確導航、訂房連結或聯絡資料；請同行者使用私下保存的住宿確認資訊。</p>
             </div>
 
             <!-- Packing Checklist -->
@@ -520,7 +555,7 @@
 <div class="timeline-item period-morning"><div class="time">上午</div><div class="timeline-title">⛩️ 清水寺參拜</div><div class="timeline-desc">約 07:00–07:30 出發，依孩子起床與早餐狀況彈性調整。參拜後由清水坂方向下山，前往祇園四條站。</div><a href="https://www.google.com/maps/search/?api=1&query=Kiyomizu+dera+Kyoto" target="_blank">清水寺地圖</a></div>
 <div class="timeline-item period-morning"><div class="time">清水寺 → 下鴨神社｜約 40–50 分鐘</div><div class="timeline-title">🚃 步行＋京阪電車（建議路線）</div><div class="timeline-desc">清水寺步行下坡至京阪祇園四條站約 20–25 分鐘 → 搭京阪本線往出町柳方向，祇園四條至出町柳約 7 分鐘 → 出町柳站步行約 12 分鐘抵達下鴨神社。含等車與站內移動，整段預留約 40–50 分鐘。若 8 人同行想省腳力，可改搭兩台計程車，車程約 15–20 分鐘，視路況而定。</div><a href="https://www.google.com/maps/search/?api=1&query=Gion-Shijo+Station+Kyoto" target="_blank">祇園四條站</a>　<a href="https://www.google.com/maps/search/?api=1&query=Demachiyanagi+Station+Kyoto" target="_blank">出町柳站</a></div>
 <div class="timeline-item period-morning"><div class="time">接續上午（視體力）</div><div class="timeline-title">⛩️ 下鴨神社（可選）</div><div class="timeline-desc">金閣寺取消。若孩子疲累，可直接回住宿休息，不必硬塞第二個景點。參拜後步行約 12 分鐘回出町柳站，搭京阪至三條站約 3 分鐘，再步行約 8–10 分鐘到午餐地點；建議預留約 25–30 分鐘移動。</div><a href="https://www.google.com/maps/search/?api=1&query=Shimogamo+Shrine+Kyoto" target="_blank">下鴨神社地圖</a></div>
-<div class="timeline-item period-midday"><div class="time">12:30 午餐｜建議預約 8 人</div><div class="timeline-title">🍲 モリタ屋 木屋町店｜壽喜燒午餐</div><div class="timeline-desc">午餐主選已確定，訂位尚未完成；訂位方式、包廂需求、兒童計價與價格詳見下方同一張紅色「待訂位」資訊卡。</div></div>
+<div class="timeline-item period-midday"><div class="time">12:30 午餐｜建議預約 8 人</div><div class="timeline-title">🍲 モリタ屋 木屋町店｜壽喜燒午餐</div><div class="timeline-desc">⏳ 待確認｜尚未完成訂位。預計 12:30、8 人；訂位方式、包廂需求、兒童計價與價格詳見下方紅色資訊卡。</div></div>
 <div class="timeline-item period-afternoon"><div class="time">下午</div><div class="timeline-title">回住宿午休、自由活動</div><div class="timeline-desc">讓孩子補眠，不再安排固定景點；HARBS 已移至 D3 梅田。</div></div>
 <div class="timeline-item period-afternoon"><div class="time">傍晚</div><div class="timeline-title">🛍️ 錦市場／四条河原町自由活動</div><div class="timeline-desc">從モリタ屋步行至錦市場約 12–15 分鐘；市場距地下鐵四条站、阪急烏丸站約 3 分鐘步行，距阪急京都河原町站約 4 分鐘。店家傍晚起陸續打烊，建議提早逛；之後以 Ganko Sanjo 作為集合晚餐點，想分隊逛街的人再分隊，約好集合時間。</div><a href="https://www.google.com/maps/search/?api=1&query=Nishiki+Market+Kyoto" target="_blank">錦市場地圖</a></div>
 <div class="timeline-item period-afternoon"><div class="time">晚餐集合</div><div class="timeline-title">🍣 Ganko Sanjo Honten｜集合用餐</div><div class="timeline-desc">以三条本店為主選項，建議先確認 8 人座位；分隊自由活動者按約定時間回來集合。</div></div></div>
@@ -695,7 +730,136 @@
             // Scroll window to top
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        document.addEventListener("DOMContentLoaded", () => loadTripWeather(false));
+
+        function mapsSearch(q){return "https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(q);}
+        function pointMapFor(title,day){
+            const rules=[
+                [/JX834|桃園|神戶機場|JX1835|抵達桃園/,"Kobe Airport"],
+                [/三宮|Sannomiya/,"Sannomiya Station Kobe"],
+                [/átoa|水族館/,"átoa Kobe Port Museum"],
+                [/生田神社/,"Ikuta Shrine Kobe"],
+                [/清水寺/,"Kiyomizu-dera Kyoto"],
+                [/祇園四條/,"Gion-Shijo Station Kyoto"],
+                [/下鴨神社/,"Shimogamo Shrine Kyoto"],
+                [/モリタ屋|Moritaya/,"Moritaya Kiyamachi Kyoto"],
+                [/錦市場/,"Nishiki Market Kyoto"],
+                [/Ganko/,"Ganko Sanjo Honten Kyoto"],
+                [/HARBS|梅田/,"Hankyu Sanbangai Osaka"],
+                [/心齋橋/,"Shinsaibashi Osaka"],
+                [/勝尾寺/,"Katsuoji Temple Osaka"],
+                [/箕面|Q.?s Mall/,"Minoh Q's Mall Osaka"],
+                [/達摩|串かつ|通天閣|惠美須/,"Tsutenkaku Osaka"],
+                [/難波八阪/,"Namba Yasaka Shrine Osaka"],
+                [/難波/,"Namba Station Osaka"],
+                [/祇園|京都住宿/,"Gion-Shijo Station Kyoto"],
+                [/大阪住宿/,"Ebisucho Station Osaka"],
+                [/京都|JR.*京都/,"Kyoto Station"]
+            ];
+            for(const [re,q] of rules){if(re.test(title))return mapsSearch(q);}
+            return null;
+        }
+        function pointStatus(text,day){
+            if(/Moritaya|モリタ屋/.test(text))return {label:"⏳ 待確認｜盡快訂位・負責人：待指定",kind:"pending"};
+            if(/行李交接|Suitcase Express|配送預約/.test(text))return {label:"⏳ 待確認｜1/8 17:00 前・負責人：待指定",kind:"pending"};
+            if(/Aburiya|力丸燒肉|力丸/.test(text))return {label:"✅ 已訂",kind:"confirmed"};
+            if(/Ganko/.test(text))return {label:"⏳ 待確認｜出發前確認 8 人座位・負責人：待指定",kind:"pending"};
+            if(/串かつだるま|串カツ田中|晚餐備選/.test(text))return {label:"🔀 二選一",kind:"choice"};
+            if(/生田神社|下鴨神社|可選|自由活動|午休|購物|自由逛街|回大阪市區/.test(text))return {label:"💤 可跳過",kind:"skip"};
+            if(/JX834|JX1835|星宇|機場/.test(text))return {label:"✅ 已訂",kind:"confirmed"};
+            return {label:"⏳ 待確認｜出發前確認・負責人：待指定",kind:"pending"};
+        }
+        function addRouteNote(item,day,title){
+            const desc=item.querySelector(".timeline-desc");
+            if(!desc||item.querySelector(".route-strip"))return;
+            let note="";
+            if(day==="d1"&&/átoa|水族館/.test(title))note="🚌 三宮 → 新港町：Port Loop／路線巴士約 8 分鐘，再步行約 2 分鐘；步行替代約 18 分鐘。";
+            else if(day==="d1"&&/JR 三宮/.test(title))note="🚆 JR 三宮 → 京都：搭乘時間依列車種類與班次而異，請出發前確認；目前不填未核實車程。";
+            else if(day==="d2"&&/清水寺 → 下鴨神社/.test(title))note="🚶＋🚃 清水寺 → 祇園四條站步行 20–25 分鐘 → 京阪約 7 分鐘 → 出町柳站步行約 12 分鐘；整段預留 40–50 分鐘。";
+            else if(day==="d2"&&/下鴨神社/.test(title))note="🚶＋🚃 下鴨神社 → 出町柳站步行約 12 分鐘 → 京阪至三條約 3 分鐘 → 步行至午餐地點約 8–10 分鐘；整段預留 25–30 分鐘。";
+            else if(day==="d2"&&/錦市場/.test(title))note="🚶 モリタ屋 → 錦市場步行約 12–15 分鐘。";
+            else if(day==="d3"&&/祇園 → 大阪梅田/.test(title))note="🚶 住宿至祇園四條站約 10–15 分鐘 → 京阪至淀屋橋約 50 分鐘 → Metro 至梅田約 3 分鐘；含轉乘預留 70–80 分鐘。";
+            else if(day==="d4"&&/計程車.*勝尾寺/.test(title))note="🚕 兩台計程車前往勝尾寺，原估車程約 20 分鐘；十日戎道路管制期間，請先確認住宿周邊上車點。";
+            else if(day==="d5"&&/離開難波/.test(title))note="🚆 建議以鐵路前往神戶機場；實際搭乘路線、班次與車程請出發前確認，避免依賴受十日戎管制影響的道路叫車。";
+            if(note){const el=document.createElement("div");el.className="route-strip";el.textContent=note;desc.after(el);}
+        }
+        function enhanceTripMobileView(){
+            const days=[
+                {id:"d1",date:"1/7（四）｜神戶 → 京都",depart:"04:30 桃園機場集合",alert:"10:30 抵達神戶；先到三宮寄放大型行李。átoa 暫定，生田神社視時間與體力。",pending:"átoa 是否維持暫定安排；Aburiya 晚餐已訂。"},
+                {id:"d2",date:"1/8（五）｜京都",depart:"07:00–07:30 早餐後出發",alert:"清水寺至下鴨神社交通預留 40–50 分鐘；下午回住宿午休。",pending:"Moritaya 12:30、8 人午餐尚未訂位，建議盡快處理。"},
+                {id:"d3",date:"1/9（六）｜京都 → 大阪",depart:"09:30 左右離開京都住宿",alert:"今宮戎神社十日戎期間，住宿周邊可能人多。行李配送需先確認面交位置。",pending:"Suitcase Express 最晚 1/8 17:00（日本時間）前預約；負責人：待指定。"},
+                {id:"d4",date:"1/10（日）｜大阪／勝尾寺",depart:"上午出發（時間待確認）",alert:"今宮戎神社十日戎期間，住宿周邊可能人多。計程車上車點需避開管制路段。",pending:"確認兩台計程車接送方式與回程安排；負責人：待指定。"},
+                {id:"d5",date:"1/11（一）｜大阪 → 神戶機場",depart:"13:30 離開難波",alert:"今宮戎神社十日戎期間，住宿周邊可能人多；成人之日亦可能較擁擠。",pending:"確認拉行李至車站的步行路線與鐵路班次；負責人：待指定。"}
+            ];
+            days.forEach(day=>{
+                const tab=document.getElementById("tab-"+day.id);
+                if(!tab)return;
+                const card=tab.querySelector(".card");
+                if(!card)return;
+                const title=card.querySelector(".card-title");
+                if(title&&!tab.querySelector(".today-card")){
+                    const box=document.createElement("div");
+                    box.className="today-card";
+                    box.innerHTML='<h3>📌 今日卡｜'+day.date+'</h3><div class="today-grid"><div class="today-cell"><strong>出發時間</strong>'+day.depart+'</div><div class="today-cell"><strong>今日團體</strong>5 大 3 小｜8 人</div></div><div><strong>重要提醒：</strong>'+day.alert+'</div><div class="today-pending"><strong>待確認：</strong>'+day.pending+'</div>';
+                    title.after(box);
+                }
+                if(["d3","d4","d5"].includes(day.id)&&!tab.querySelector(".festival-alert")){
+                    const alert=document.createElement("div");
+                    alert.className="festival-alert";
+                    alert.textContent="⚠️ 今宮戎神社十日戎期間，住宿周邊可能人多。";
+                    const today=tab.querySelector(".today-card");
+                    if(today)today.after(alert);
+                }
+                tab.querySelectorAll(".timeline-item").forEach(item=>{
+                    const time=item.querySelector(".time")?.textContent.trim()||"";
+                    const titleEl=item.querySelector(".timeline-title");
+                    if(!titleEl)return;
+                    const titleText=titleEl.textContent.trim();
+                    const fullText=(titleText+" "+(item.querySelector(".timeline-desc")?.textContent||""));
+                    const isRoute=/→|交通|計程車|搭乘|步行＋|京阪電車|JR 三宮/.test(titleText);
+                    if(isRoute)item.classList.add("is-route");
+                    addRouteNote(item,day.id,titleText);
+                    if(item.querySelector(".point-meta"))return;
+                    const meta=document.createElement("div");
+                    meta.className="point-meta";
+                    if(!isRoute){
+                        const st=pointStatus(fullText,day.id);
+                        const badge=document.createElement("span");
+                        badge.className="point-status "+st.kind;
+                        badge.textContent=st.label;
+                        meta.appendChild(badge);
+                    }else{
+                        const badge=document.createElement("span");
+                        badge.className="point-status";
+                        badge.textContent="🚉 交通移動";
+                        meta.appendChild(badge);
+                    }
+                    const existing=[...item.querySelectorAll("a")].find(a=>/google\.com\/maps|maps\.app\.goo\.gl/.test(a.href));
+                    const mapHref=existing?.href||pointMapFor(titleText,day.id);
+                    if(mapHref){
+                        const a=document.createElement("a");a.className="point-map";a.href=mapHref;a.target="_blank";a.rel="noopener";a.textContent="🗺️ 地圖";
+                        meta.appendChild(a);
+                    }else if(!isRoute){
+                        const no=document.createElement("span");no.className="point-status";no.textContent="地圖：此項無固定地點";meta.appendChild(no);
+                    }
+                    item.appendChild(meta);
+                });
+                // Keep restaurant addresses, booking details and long notes collapsed by default.
+                tab.querySelectorAll(".meal-card").forEach(meal=>{
+                    if(meal.querySelector("details"))return;
+                    const status=meal.querySelector(".meal-status");
+                    if(!status)return;
+                    const extras=[...meal.children].filter(el=>el!==meal.querySelector("strong")&&el!==status);
+                    if(!extras.length)return;
+                    const details=document.createElement("details");
+                    details.className="meal-extra-details";
+                    const summary=document.createElement("summary");summary.textContent="展開查看地址、訂位與補充資訊";
+                    const body=document.createElement("div");body.className="meal-extra";
+                    extras.forEach(el=>body.appendChild(el));
+                    details.append(summary,body);meal.appendChild(details);
+                });
+            });
+        }
+        document.addEventListener("DOMContentLoaded", () => { enhanceTripMobileView(); loadTripWeather(false); });
     </script>
 </body>
 </html>
