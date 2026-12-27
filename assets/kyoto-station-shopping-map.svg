@@ -1,18 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
-<rect width="1000" height="560" rx="28" fill="#f5f8fc"/>
-<text x="500" y="54" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="30" font-weight="700" fill="#243b53">京都車站周邊購物點｜位置示意</text>
-<text x="500" y="91" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="18" fill="#627d98">三個地點都在京都車站步行生活圈，可各自自由選擇</text>
-<rect x="70" y="135" width="390" height="130" rx="20" fill="#fff" stroke="#d8b66a" stroke-width="4"/>
-<text x="265" y="184" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#6b4f1d">JR 京都伊勢丹</text>
-<text x="265" y="224" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#6b4f1d">B1 食品甜點／焙茶蜜・7F 童裝</text>
-<rect x="540" y="135" width="390" height="130" rx="20" fill="#fff" stroke="#78a6d1" stroke-width="4"/>
-<text x="735" y="184" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#24557a">京都 Yodobashi</text>
-<text x="735" y="224" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#24557a">4F UNIQLO（較完整店型）</text>
-<rect x="290" y="375" width="420" height="105" rx="20" fill="#fff" stroke="#75a88b" stroke-width="4"/>
-<text x="500" y="418" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#28613d">ASTY KYOTO</text>
-<text x="500" y="452" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#28613d">UNIQLO・藥妝・伴手禮</text>
-<rect x="355" y="285" width="290" height="65" rx="14" fill="#e8edf3" stroke="#aab7c4" stroke-width="2"/>
-<text x="500" y="326" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="25" font-weight="700" fill="#334e68">JR 京都車站</text>
-<path d="M265 265 L390 285 M735 265 L610 285 M500 350 L500 375" stroke="#829ab1" stroke-width="4" stroke-dasharray="9 8" fill="none"/>
-<text x="500" y="525" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="17" fill="#627d98">示意圖非比例尺；實際出口與步行路線請點各店 Google Maps</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<rect width="1200" height="760" rx="28" fill="#f5f8fc"/>
+<text x="600" y="54" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="32" font-weight="700" fill="#243b53">京都車站周邊購物點｜步行時間參考</text>
+<text x="600" y="91" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="19" fill="#627d98">以 JR 京都車站為起點；時間為步行概估，非比例尺</text>
+<rect x="420" y="300" width="360" height="115" rx="18" fill="#e8edf3" stroke="#8da2b5" stroke-width="3"/>
+<text x="600" y="348" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="31" font-weight="700" fill="#334e68">JR 京都車站</text>
+<text x="600" y="384" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="19" fill="#486581">中央口／八條口</text>
+<rect x="70" y="150" width="440" height="115" rx="18" fill="#fff" stroke="#d8b66a" stroke-width="4"/>
+<text x="290" y="196" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#6b4f1d">JR 京都伊勢丹</text>
+<text x="290" y="234" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#6b4f1d">站內直結／約 0–3 分鐘</text>
+<rect x="690" y="150" width="440" height="115" rx="18" fill="#fff" stroke="#78a6d1" stroke-width="4"/>
+<text x="910" y="196" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#24557a">京都 Yodobashi</text>
+<text x="910" y="234" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#24557a">車站北側／約 2–5 分鐘</text>
+<rect x="70" y="500" width="440" height="115" rx="18" fill="#fff" stroke="#75a88b" stroke-width="4"/>
+<text x="290" y="546" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#28613d">ASTY KYOTO</text>
+<text x="290" y="584" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#28613d">八條口側／約 2–5 分鐘</text>
+<rect x="690" y="500" width="440" height="115" rx="18" fill="#fff" stroke="#c7a4a4" stroke-width="3"/>
+<text x="910" y="546" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="27" font-weight="700" fill="#8b4545">Bic Camera 京都站前店</text>
+<text x="910" y="584" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#8b4545">已永久歇業｜不列為購物選項</text>
+<path d="M420 300 L370 265 M780 300 L830 265 M470 415 L370 500" stroke="#829ab1" stroke-width="4" stroke-dasharray="9 8" fill="none"/>
+<text x="600" y="685" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="19" fill="#627d98">Yodobashi 官方標示京都站步行 2 分鐘；其他步行時間依出口、樓層與人潮略有差異。</text>
+<text x="600" y="720" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="17" fill="#829ab1">Bic Camera 原京都站前店已關閉；附近大型家電／相機賣場請改看 Yodobashi。</text>
 </svg>
