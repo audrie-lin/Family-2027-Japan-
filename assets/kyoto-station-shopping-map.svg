@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="560" viewBox="0 0 1000 560">
+<rect width="1000" height="560" rx="28" fill="#f5f8fc"/>
+<text x="500" y="54" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="30" font-weight="700" fill="#243b53">京都車站周邊購物點｜位置示意</text>
+<text x="500" y="91" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="18" fill="#627d98">三個地點都在京都車站步行生活圈，可各自自由選擇</text>
+<rect x="70" y="135" width="390" height="130" rx="20" fill="#fff" stroke="#d8b66a" stroke-width="4"/>
+<text x="265" y="184" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#6b4f1d">JR 京都伊勢丹</text>
+<text x="265" y="224" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#6b4f1d">B1 食品甜點／焙茶蜜・7F 童裝</text>
+<rect x="540" y="135" width="390" height="130" rx="20" fill="#fff" stroke="#78a6d1" stroke-width="4"/>
+<text x="735" y="184" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#24557a">京都 Yodobashi</text>
+<text x="735" y="224" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#24557a">4F UNIQLO（較完整店型）</text>
+<rect x="290" y="375" width="420" height="105" rx="20" fill="#fff" stroke="#75a88b" stroke-width="4"/>
+<text x="500" y="418" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="29" font-weight="700" fill="#28613d">ASTY KYOTO</text>
+<text x="500" y="452" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="20" fill="#28613d">UNIQLO・藥妝・伴手禮</text>
+<rect x="355" y="285" width="290" height="65" rx="14" fill="#e8edf3" stroke="#aab7c4" stroke-width="2"/>
+<text x="500" y="326" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="25" font-weight="700" fill="#334e68">JR 京都車站</text>
+<path d="M265 265 L390 285 M735 265 L610 285 M500 350 L500 375" stroke="#829ab1" stroke-width="4" stroke-dasharray="9 8" fill="none"/>
+<text x="500" y="525" text-anchor="middle" font-family="Arial,'Noto Sans TC',sans-serif" font-size="17" fill="#627d98">示意圖非比例尺；實際出口與步行路線請點各店 Google Maps</text>
+</svg>
