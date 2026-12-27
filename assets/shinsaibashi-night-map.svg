@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
+<rect width="900" height="620" rx="24" fill="#f7f9fc"/>
+<text x="450" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#26384a">心齋橋・道頓堀晚間散步示意圖</text>
+<text x="450" y="80" text-anchor="middle" font-size="17" fill="#667789">由心齋橋往南走至道頓堀｜非比例尺，依現場人潮與孩子體力彈性調整</text>
+<rect x="300" y="112" width="300" height="78" rx="15" fill="#dce9f5" stroke="#6f91b3" stroke-width="3"/>
+<text x="450" y="145" text-anchor="middle" font-size="21" font-weight="700" fill="#244967">OS Drug 心齋橋店</text>
+<text x="450" y="171" text-anchor="middle" font-size="15" fill="#385b78">心齋橋筋 1-2-15｜官方列至 19:50</text>
+<path d="M450 190 L450 230" stroke="#8b9bad" stroke-width="4" stroke-dasharray="7 6"/>
+<rect x="300" y="230" width="300" height="85" rx="15" fill="#e2f1e6" stroke="#6b9d77" stroke-width="3"/>
+<text x="450" y="264" text-anchor="middle" font-size="22" font-weight="700" fill="#315d3b">心齋橋筋商店街</text>
+<text x="450" y="291" text-anchor="middle" font-size="16" fill="#315d3b">服飾／雜貨／零食｜自由散步</text>
+<path d="M450 315 L450 355" stroke="#8b9bad" stroke-width="4" stroke-dasharray="7 6"/>
+<rect x="300" y="355" width="300" height="80" rx="15" fill="#fff0d9" stroke="#d5a65a" stroke-width="3"/>
+<text x="450" y="388" text-anchor="middle" font-size="22" font-weight="700" fill="#72501d">戎橋・道頓堀河岸</text>
+<text x="450" y="414" text-anchor="middle" font-size="16" fill="#72501d">運河／霓虹街景／拍照</text>
+<path d="M600 395 L685 395" stroke="#9b7a48" stroke-width="4" stroke-dasharray="7 6"/>
+<rect x="685" y="345" width="175" height="100" rx="15" fill="#fde7e7" stroke="#c77b7b" stroke-width="3"/>
+<text x="772" y="382" text-anchor="middle" font-size="20" font-weight="700" fill="#843f3f">唐吉訶德</text>
+<text x="772" y="409" text-anchor="middle" font-size="15" fill="#843f3f">道頓堀店</text>
+<text x="772" y="430" text-anchor="middle" font-size="14" fill="#843f3f">24 小時</text>
+<rect x="45" y="355" width="210" height="80" rx="15" fill="#eee8f8" stroke="#9580c4" stroke-width="3"/>
+<text x="150" y="389" text-anchor="middle" font-size="19" font-weight="700" fill="#514276">晚餐後起點</text>
+<text x="150" y="415" text-anchor="middle" font-size="15" fill="#514276">力丸心齋橋店周邊</text>
+<path d="M255 395 L300 395" stroke="#8876b0" stroke-width="4" stroke-dasharray="7 6"/>
+<text x="450" y="500" text-anchor="middle" font-size="16" fill="#738293">建議順序：晚餐 → OS Drug（若仍營業）→ 商店街 → 戎橋／道頓堀 → 唐吉訶德</text>
+<text x="450" y="530" text-anchor="middle" font-size="15" fill="#738293">OS Drug 晚間可能已打烊，主力藥妝改在梅田 ekimo 梅田店採買</text>
+<text x="450" y="560" text-anchor="middle" font-size="15" fill="#738293">固力果招牌本次不列為拍照點；此圖僅為動線示意，非比例尺</text>
+</svg>
