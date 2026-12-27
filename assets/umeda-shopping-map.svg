@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
 <rect width="900" height="620" rx="24" fill="#f7f9fc"/>
 <text x="450" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#26384a">梅田購物位置示意圖</text>
-<text x="450" y="80" text-anchor="middle" font-size="17" fill="#667789">以 JR 大阪站為中心｜非比例尺，步行時間為概估</text>
+<text x="450" y="80" text-anchor="middle" font-size="17" fill="#667789">以 JR 大阪站為中心｜阪急三番街與阪急百貨為不同設施｜非比例尺</text>
 <rect x="330" y="245" width="240" height="105" rx="18" fill="#dce9f5" stroke="#6f91b3" stroke-width="3"/>
 <text x="450" y="285" text-anchor="middle" font-size="24" font-weight="700" fill="#244967">JR 大阪站</text>
 <text x="450" y="318" text-anchor="middle" font-size="17" fill="#385b78">中央口／中央改札</text>
@@ -9,6 +9,13 @@
 <text x="175" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#72501d">LINKS UMEDA</text>
 <text x="175" y="216" text-anchor="middle" font-size="17" fill="#72501d">午餐：8F｜約 2–5 分</text>
 <path d="M330 270 L295 220" stroke="#9b7a48" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
+<rect x="330" y="115" width="240" height="105" rx="16" fill="#f3e8d9" stroke="#b98b57" stroke-width="3"/>
+<text x="450" y="151" text-anchor="middle" font-size="21" font-weight="700" fill="#77512b">阪急三番街南館</text>
+<text x="450" y="180" text-anchor="middle" font-size="17" fill="#77512b">HARBS｜B1F</text>
+<text x="450" y="204" text-anchor="middle" font-size="15" fill="#77512b">JR 大阪站北側｜約 3–5 分</text>
+<path d="M450 245 L450 220" stroke="#b98b57" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
+<path d="M570 165 L610 165" stroke="#8d7b68" stroke-width="3" stroke-dasharray="5 6" fill="none"/>
+<text x="590" y="148" text-anchor="middle" font-size="12" fill="#6f6256">步行</text>
 <rect x="610" y="120" width="240" height="110" rx="16" fill="#e9e3f8" stroke="#9580c4" stroke-width="3"/>
 <text x="730" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#514276">阪急百貨梅田本店</text>
 <text x="730" y="192" text-anchor="middle" font-size="17" fill="#514276">東北側｜約 3 分</text>
@@ -23,5 +30,5 @@
 <text x="675" y="480" text-anchor="middle" font-size="18" fill="#843f3f">寶可夢中心｜13F</text>
 <text x="675" y="508" text-anchor="middle" font-size="16" fill="#843f3f">中央口右轉｜約 5 分鐘</text>
 <path d="M540 350 L600 405" stroke="#bd7777" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
-<text x="450" y="580" text-anchor="middle" font-size="16" fill="#738293">從中央口出發：左側 LUCUA 1100／右側 LUCUA SOUTH</text>
+<text x="450" y="570" text-anchor="middle" font-size="15" fill="#738293">阪急三番街南館與阪急百貨梅田本店是不同設施，步行可達</text><text x="450" y="594" text-anchor="middle" font-size="15" fill="#738293">阪急三番街南館／北館屬同一商場；B1F 不可直接互通</text>
 </svg>
