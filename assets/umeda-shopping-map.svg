@@ -30,5 +30,5 @@
 <text x="675" y="480" text-anchor="middle" font-size="18" fill="#843f3f">寶可夢中心｜13F</text>
 <text x="675" y="508" text-anchor="middle" font-size="16" fill="#843f3f">中央口右轉｜約 5 分鐘</text>
 <path d="M540 350 L600 405" stroke="#bd7777" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
-<text x="450" y="570" text-anchor="middle" font-size="15" fill="#738293">阪急三番街南館與阪急百貨梅田本店是不同設施，步行可達</text><text x="450" y="594" text-anchor="middle" font-size="15" fill="#738293">阪急三番街南館／北館屬同一商場；B1F 不可直接互通</text>
+<text x="450" y="558" text-anchor="middle" font-size="15" fill="#738293">LINKS UMEDA 1F：UNIQLO UMEDA／PLST／PRINCESSE tam tam</text><text x="450" y="581" text-anchor="middle" font-size="15" fill="#738293">另：御堂筋線梅田站 ekimo 梅田｜OS Drug 08:00–22:00</text><text x="450" y="604" text-anchor="middle" font-size="14" fill="#738293">阪急三番街南館與阪急百貨為不同設施；南北館 B1F 不直接互通</text>
 </svg>
