@@ -725,8 +725,10 @@
             85:["陣雪","🌨️"],86:["強陣雪","❄️"],95:["雷雨","⛈️"],96:["雷雨／冰雹","⛈️"],99:["強雷雨／冰雹","⛈️"]
         };
         function tripWeatherDateLabel(date) {
-            const d = new Date(date + "T00:00:00+09:00");
-            return (d.getMonth()+1) + "/" + d.getDate();
+            // Open-Meteo daily.time is a calendar date in Asia/Tokyo.
+            // Parse date components directly to avoid timezone conversion shifting it back one day.
+            const parts = date.split("-");
+            return Number(parts[1]) + "/" + Number(parts[2]);
         }
         async function loadTripWeather(manual=false) {
             const grid = document.getElementById("weather-grid");
