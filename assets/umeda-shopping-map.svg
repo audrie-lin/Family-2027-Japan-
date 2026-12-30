@@ -1,34 +1,66 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="900" height="620" viewBox="0 0 900 620">
-<rect width="900" height="620" rx="24" fill="#f7f9fc"/>
-<text x="450" y="48" text-anchor="middle" font-size="30" font-weight="700" fill="#26384a">梅田購物位置示意圖</text>
-<text x="450" y="80" text-anchor="middle" font-size="17" fill="#667789">以 JR 大阪站為中心｜阪急三番街與阪急百貨為不同設施｜非比例尺</text>
-<rect x="330" y="245" width="240" height="105" rx="18" fill="#dce9f5" stroke="#6f91b3" stroke-width="3"/>
-<text x="450" y="285" text-anchor="middle" font-size="24" font-weight="700" fill="#244967">JR 大阪站</text>
-<text x="450" y="318" text-anchor="middle" font-size="17" fill="#385b78">中央口／中央改札</text>
-<rect x="55" y="145" width="240" height="110" rx="16" fill="#fff0d9" stroke="#d5a65a" stroke-width="3"/>
-<text x="175" y="185" text-anchor="middle" font-size="22" font-weight="700" fill="#72501d">LINKS UMEDA</text>
-<text x="175" y="216" text-anchor="middle" font-size="17" fill="#72501d">午餐：8F｜約 2–5 分</text>
-<path d="M330 270 L295 220" stroke="#9b7a48" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
-<rect x="330" y="115" width="240" height="105" rx="16" fill="#f3e8d9" stroke="#b98b57" stroke-width="3"/>
-<text x="450" y="151" text-anchor="middle" font-size="21" font-weight="700" fill="#77512b">阪急三番街南館</text>
-<text x="450" y="180" text-anchor="middle" font-size="17" fill="#77512b">HARBS｜B1F</text>
-<text x="450" y="204" text-anchor="middle" font-size="15" fill="#77512b">JR 大阪站北側｜約 3–5 分</text>
-<path d="M450 245 L450 220" stroke="#b98b57" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
-<path d="M570 165 L610 165" stroke="#8d7b68" stroke-width="3" stroke-dasharray="5 6" fill="none"/>
-<text x="590" y="148" text-anchor="middle" font-size="12" fill="#6f6256">步行</text>
-<rect x="610" y="120" width="240" height="110" rx="16" fill="#e9e3f8" stroke="#9580c4" stroke-width="3"/>
-<text x="730" y="160" text-anchor="middle" font-size="22" font-weight="700" fill="#514276">阪急百貨梅田本店</text>
-<text x="730" y="192" text-anchor="middle" font-size="17" fill="#514276">東北側｜約 3 分</text>
-<path d="M570 250 L645 220" stroke="#8876b0" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
-<rect x="55" y="405" width="340" height="125" rx="16" fill="#e2f1e6" stroke="#6b9d77" stroke-width="3"/>
-<text x="225" y="447" text-anchor="middle" font-size="22" font-weight="700" fill="#315d3b">LUCUA 1100（北側）</text>
-<text x="225" y="480" text-anchor="middle" font-size="18" fill="#315d3b">mont-bell｜6F</text>
-<text x="225" y="508" text-anchor="middle" font-size="16" fill="#315d3b">中央口左轉｜約 1 分到館</text>
-<path d="M360 350 L300 405" stroke="#6b9d77" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
-<rect x="505" y="405" width="340" height="125" rx="16" fill="#fde7e7" stroke="#c77b7b" stroke-width="3"/>
-<text x="675" y="447" text-anchor="middle" font-size="22" font-weight="700" fill="#843f3f">LUCUA SOUTH（南側）</text>
-<text x="675" y="480" text-anchor="middle" font-size="18" fill="#843f3f">寶可夢中心｜13F</text>
-<text x="675" y="508" text-anchor="middle" font-size="16" fill="#843f3f">中央口右轉｜約 5 分鐘</text>
-<path d="M540 350 L600 405" stroke="#bd7777" stroke-width="4" stroke-dasharray="8 7" fill="none"/>
-<text x="450" y="558" text-anchor="middle" font-size="15" fill="#738293">LINKS UMEDA 1F：UNIQLO UMEDA／PLST／PRINCESSE tam tam</text><text x="450" y="581" text-anchor="middle" font-size="15" fill="#738293">另：御堂筋線梅田站 ekimo 梅田｜OS Drug 08:00–22:00</text><text x="450" y="604" text-anchor="middle" font-size="14" fill="#738293">阪急三番街南館與阪急百貨為不同設施；南北館 B1F 不直接互通</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="760" viewBox="0 0 1000 760">
+<rect width="1000" height="760" rx="24" fill="#f7f9fc"/>
+<text x="500" y="44" text-anchor="middle" font-size="30" font-weight="700" fill="#26384a">梅田購物位置地圖</text>
+<text x="500" y="76" text-anchor="middle" font-size="16" fill="#667789">依梅田實際街區方位整理｜北在上、東在右｜連線長短表示相對距離（非精確比例尺）</text>
+
+<!-- Compass -->
+<g transform="translate(920 118)">
+  <path d="M0 28 L0 -15 M0 -15 L-7 -3 M0 -15 L7 -3" stroke="#42566b" stroke-width="3" fill="none" stroke-linecap="round"/>
+  <text x="0" y="-28" text-anchor="middle" font-size="18" font-weight="700" fill="#42566b">N 北</text>
+  <text x="34" y="34" text-anchor="middle" font-size="14" fill="#667789">E 東</text>
+</g>
+
+<!-- relative-distance connectors from JR Osaka -->
+<path d="M470 360 L290 245" stroke="#9b7a48" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+<path d="M500 335 L500 235" stroke="#b98b57" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+<path d="M540 355 L700 250" stroke="#8876b0" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+<path d="M450 405 L300 520" stroke="#6b9d77" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+<path d="M530 420 L530 535" stroke="#bd7777" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+<path d="M565 400 L720 500" stroke="#b56e4b" stroke-width="4" stroke-dasharray="7 7" fill="none"/>
+
+<!-- LINKS northwest -->
+<rect x="55" y="145" width="260" height="115" rx="16" fill="#fff0d9" stroke="#d5a65a" stroke-width="3"/>
+<text x="185" y="184" text-anchor="middle" font-size="22" font-weight="700" fill="#72501d">LINKS UMEDA</text>
+<text x="185" y="215" text-anchor="middle" font-size="16" fill="#72501d">午餐：8F｜Harves：B1F</text>
+<text x="185" y="241" text-anchor="middle" font-size="15" fill="#72501d">JR 大阪站西北側｜約 3–5 分</text>
+
+<!-- Hankyu Sanbangai north -->
+<rect x="370" y="105" width="260" height="130" rx="16" fill="#f3e8d9" stroke="#b98b57" stroke-width="3"/>
+<text x="500" y="145" text-anchor="middle" font-size="21" font-weight="700" fill="#77512b">阪急三番街</text>
+<text x="500" y="176" text-anchor="middle" font-size="16" fill="#77512b">南館 HARBS｜B1F</text>
+<text x="500" y="202" text-anchor="middle" font-size="15" fill="#77512b">JR 大阪站北側｜約 5 分</text>
+<text x="500" y="222" text-anchor="middle" font-size="13" fill="#77512b">南館／北館為不同區域</text>
+
+<!-- Hankyu department store northeast -->
+<rect x="680" y="145" width="270" height="115" rx="16" fill="#e9e3f8" stroke="#9580c4" stroke-width="3"/>
+<text x="815" y="184" text-anchor="middle" font-size="21" font-weight="700" fill="#514276">阪急百貨梅田本店</text>
+<text x="815" y="215" text-anchor="middle" font-size="16" fill="#514276">B2F 生鮮／甜點</text>
+<text x="815" y="241" text-anchor="middle" font-size="15" fill="#514276">JR 大阪站東北側｜約 3 分</text>
+
+<!-- JR center -->
+<rect x="370" y="335" width="260" height="105" rx="18" fill="#dce9f5" stroke="#6f91b3" stroke-width="3"/>
+<text x="500" y="375" text-anchor="middle" font-size="24" font-weight="700" fill="#244967">JR 大阪站</text>
+<text x="500" y="407" text-anchor="middle" font-size="17" fill="#385b78">中央口／中央改札</text>
+<text x="500" y="428" text-anchor="middle" font-size="13" fill="#385b78">地圖定位中心</text>
+
+<!-- LUCUA 1100 northwest/west -->
+<rect x="55" y="485" width="260" height="125" rx="16" fill="#e2f1e6" stroke="#6b9d77" stroke-width="3"/>
+<text x="185" y="525" text-anchor="middle" font-size="21" font-weight="700" fill="#315d3b">LUCUA 1100</text>
+<text x="185" y="556" text-anchor="middle" font-size="17" fill="#315d3b">mont-bell｜6F</text>
+<text x="185" y="584" text-anchor="middle" font-size="15" fill="#315d3b">JR 大阪站西側｜約 1–3 分</text>
+
+<!-- LUCUA South south/east -->
+<rect x="370" y="535" width="260" height="125" rx="16" fill="#fde7e7" stroke="#c77b7b" stroke-width="3"/>
+<text x="500" y="575" text-anchor="middle" font-size="21" font-weight="700" fill="#843f3f">LUCUA SOUTH</text>
+<text x="500" y="606" text-anchor="middle" font-size="17" fill="#843f3f">寶可夢中心｜13F</text>
+<text x="500" y="634" text-anchor="middle" font-size="15" fill="#843f3f">JR 大阪站南側｜約 1–3 分</text>
+
+<!-- Hanshin southeast/south -->
+<rect x="680" y="485" width="270" height="125" rx="16" fill="#fce9df" stroke="#c78b6b" stroke-width="3"/>
+<text x="815" y="525" text-anchor="middle" font-size="21" font-weight="700" fill="#814d34">阪神梅田本店</text>
+<text x="815" y="556" text-anchor="middle" font-size="17" fill="#814d34">B1F BRULEE MERIZE</text>
+<text x="815" y="584" text-anchor="middle" font-size="15" fill="#814d34">JR 大阪站南東側｜約 3 分</text>
+
+<text x="500" y="700" text-anchor="middle" font-size="15" fill="#738293">阪神梅田本店與阪急百貨是不同建築；兩者步行約 5–8 分鐘，可視時間加逛。</text>
+<text x="500" y="727" text-anchor="middle" font-size="14" fill="#738293">OS Drug：御堂筋線梅田站 ekimo 梅田（地下街）｜08:00–22:00</text>
 </svg>
